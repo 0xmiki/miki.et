@@ -6,6 +6,7 @@
 
 	type Project = {
 		name: string;
+		logo?: string;
 		status: string;
 		statusHref?: string;
 		description: string;
@@ -15,16 +16,20 @@
 
 	const projects: Project[] = [
 		{
-			name: 'Anchor',
-			status: 'Product built · working on the story',
+			name: 'Mast',
+			logo: '/projects/mast-icon.svg',
+			status: 'v0.1.0 · Linux',
 			description:
-				'A skill is a list of instructions. An anchor is a class: the properties and behaviors of a feature, typed and hosted, so every agent on your team knows how it works. Works with Claude Code, Codex, Cursor, and any MCP client. The product is done. Now I’m working on the branding and on showing developers why they need it.',
-			links: [{ label: 'anchor.et', href: 'https://anchor.et' }],
+				'A browser for deep work. Pick how long you want to focus and every distraction closes until the time is up, with nothing inside the browser to bring it back early. Allow YouTube for music only, block Shorts, or make your own block lists. Built on ungoogled-chromium, so there’s no Google by default and Chrome extensions still work.',
+			links: [
+				{ label: 'Install', href: 'https://github.com/mast-browser/mast#install' },
+				{ label: 'GitHub', href: 'https://github.com/mast-browser/mast' }
+			],
 			image: {
-				src: '/projects/anchor.png',
-				width: 1200,
-				height: 630,
-				alt: 'A 2D platformer skill as a SKILL.md file on a laptop, next to the same knowledge as a typed, hosted anchor class.'
+				src: '/projects/mast.jpg',
+				width: 1920,
+				height: 1080,
+				alt: 'Mast’s new tab page: a landscape painting of mountains and a lake, shortcuts down the left, and “Blocked until 01:45 PM” with the time left at the bottom.'
 			}
 		},
 		{
@@ -38,19 +43,6 @@
 				width: 3200,
 				height: 2000,
 				alt: 'Day One showing a shared space with project folders in the sidebar and a group chat giving feedback on a landing page.'
-			}
-		},
-		{
-			name: 'get it',
-			status: 'Experimental',
-			description:
-				'When I search Google or ask an LLM, I usually end up clicking through links or asking follow-ups just to get to the thing I wanted. get it is a search engine that tries to predict what you’re after and answers with something you can use: samples to play, demos to try, steps to follow.',
-			links: [{ label: 'get.miki.et', href: 'https://get.miki.et' }],
-			image: {
-				src: '/projects/getit.png',
-				width: 2560,
-				height: 1600,
-				alt: 'The get it landing page: a search box under the headline “Get the thing.”, with a typical AI answer and a get it answer for the same search side by side below.'
 			}
 		},
 		{
@@ -68,6 +60,19 @@
 				width: 1400,
 				height: 760,
 				alt: '4D chess showing four connected chessboards beside an interactive tesseract.'
+			}
+		},
+		{
+			name: 'Anchor',
+			status: 'Product built · working on the story',
+			description:
+				'A skill is a list of instructions. An anchor is a class: the properties and behaviors of a feature, typed and hosted, so every agent on your team knows how it works. Works with Claude Code, Codex, Cursor, and any MCP client. The product is done. Now I’m working on the branding and on showing developers why they need it.',
+			links: [{ label: 'anchor.et', href: 'https://anchor.et' }],
+			image: {
+				src: '/projects/anchor.png',
+				width: 1200,
+				height: 630,
+				alt: 'A 2D platformer skill as a SKILL.md file on a laptop, next to the same knowledge as a typed, hosted anchor class.'
 			}
 		},
 		{
@@ -132,7 +137,7 @@
 	<title>miki | Projects</title>
 	<meta
 		name="description"
-		content="What Miki is building: Anchor, Day One, get it, 4D chess, Bookshots, and ChessCave."
+		content="What Miki is building: Mast, Day One, 4D chess, Anchor, Bookshots, and ChessCave."
 	/>
 </svelte:head>
 
@@ -152,7 +157,10 @@
 <main id="work">
 	{#each projects as project, index (project.name)}
 		<article>
-			<h2>{project.name}</h2>
+			<h2>
+				{#if project.logo}<img class="logo" src={project.logo} width="28" height="28" alt="" />{/if}
+				{project.name}
+			</h2>
 			<p class="status">
 				{#if project.statusHref}
 					<a href={project.statusHref}>{project.status}</a>
