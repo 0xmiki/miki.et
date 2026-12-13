@@ -1,0 +1,959 @@
+<section id="introduction" class="level2">
+<h2><span class="secnum">1</span> Introduction</h2>
+<p><span id="the-polynomial." class="run-in"><strong>The polynomial.</strong></span> For an <span class="math inline">n\times n</span> complex matrix <span class="math inline">A=(a_{ij})</span> and <span class="math inline">s\in\mathbb{C}</span> put <span id="eq:F"><span class="math display">
+F_A(s)\;=\;\sum_{\sigma\in S_n}s^{\operatorname{cyc}(\sigma)}\operatorname{wt}(\sigma),\qquad \operatorname{wt}(\sigma)=\prod_{i=1}^n a_{i\sigma(i)},
+\tag{1}</span></span> where <span class="math inline">\operatorname{cyc}(\sigma)</span> is the number of cycles of <span class="math inline">\sigma</span>, fixed points included. This is the <span class="math inline">\alpha</span>-permanent <span class="math inline">\operatorname{per}_\alpha(A)</span> of Vere-Jones <span class="cite">[<a href="#ref-VJ88">28</a>, <a href="#ref-VJ97">29</a>]</span> with <span class="math inline">\alpha=s</span>; it has been studied for its role in permanental point processes <span class="cite">[<a href="#ref-ST03">24</a>, <a href="#ref-MM06">21</a>]</span>, for its algebraic identities <span class="cite">[<a href="#ref-Fre10">10</a>, <a href="#ref-Cra13">7</a>]</span>, and for importance-sampling approximation <span class="cite">[<a href="#ref-KM09">19</a>]</span>. Since <span class="math inline">\operatorname{sgn}\sigma=(-1)^{n-\operatorname{cyc}(\sigma)}</span>, <span class="math display">F_A(1)=\operatorname{per}A,\qquad F_A(-1)=(-1)^n\det A,\qquad \lim_{s\to0}F_A(s)/s=\operatorname{ham}(A),</span> where <span class="math inline">\operatorname{ham}(A)=\sum_{\sigma\text{ an $n$-cycle}}\operatorname{wt}(\sigma)</span> is the Hamiltonian cycle polynomial. So one line in the <span class="math inline">s</span>-plane joins the determinant (computable by Gaussian elimination), the permanent (#P-hard <span class="cite">[<a href="#ref-Val79">27</a>]</span>, VNP-complete <span class="cite">[<a href="#ref-Bur00">5</a>]</span>) and the Hamiltonian cycle polynomial (VNP-complete <span class="cite">[<a href="#ref-Bur00">5</a>]</span>). Crane conjectured that <span class="math inline">\operatorname{per}_\alpha</span> is #P-complete for every <span class="math inline">\alpha</span> except possibly the negative integers <span class="cite">[<a href="#ref-Cra13">7</a>]</span>; hardness at almost every point follows from the cover-polynomial dichotomy of Bläser, Dell and Fouz <span class="cite">[<a href="#ref-BDF12">4</a>]</span>, and Theorem <a href="#thm:planted">7.3</a> gives a one-line proof off the non-positive integers.</p>
+<p><span id="the-question." class="run-in"><strong>The question.</strong></span> Barvinok’s interpolation method <span class="cite">[<a href="#ref-Bar16">3</a>]</span> and the Lee–Yang tradition tie the complexity of a partition function to the location of its zeros: a zero-free region around a path from an easy point to a target point yields an approximation algorithm. It is natural to ask where the zeros of <span class="math inline">s\mapsto F_A(s)</span> sit for a random matrix <span class="math inline">A</span>, and whether the easy point <span class="math inline">s=-1</span> and the hard point <span class="math inline">s=+1</span> look different to them.</p>
+<p>At the level of second moments they look identical. For a Ginibre matrix, <span class="math inline">\mathbb{E}F_A(s)\overline{F_A(t)}=\prod_{j=0}^{n-1}(s\bar t+j)</span> (Proposition <a href="#prop:cov">2.1</a>), which is invariant under <span class="math inline">(s,t)\mapsto(-s,-t)</span>; in particular <span class="math inline">\mathbb{E}|\operatorname{per}A|^2=\mathbb{E}|\det A|^2=n!</span>. The Gaussian random polynomial with this covariance has a zero set that is exactly symmetric under <span class="math inline">s\mapsto-s</span>, and the Edelman–Kostlan formula <span class="cite">[<a href="#ref-EK95">8</a>]</span> gives the same zero density at <span class="math inline">\pm1</span>. Any analysis based on the covariance alone therefore predicts no difference.</p>
+<p><span id="the-answer." class="run-in"><strong>The answer.</strong></span> The zeros prefer the determinant. Write <span class="math inline">G_A(s)=F_A(s)/s</span>, a polynomial of degree <span class="math inline">n-1</span> with zeros <span class="math inline">\zeta_1,\dots,\zeta_{n-1}</span>, and let <span class="math display">U(c)\;=\;\mathbb{E}\sum_{k=1}^{n-1}\log\frac{1}{|c-\zeta_k|}</span> be the expected logarithmic potential of the zero set at <span class="math inline">c</span>. It is large when zeros crowd <span class="math inline">c</span>.</p>
+<div id="thm:main" class="theorem theorem-like">
+<p><strong>Theorem 1.1</strong> (Main theorem).  <em>Let <span class="math inline">A</span> be an <span class="math inline">n\times n</span> real (<span class="math inline">\beta=1</span>) or complex (<span class="math inline">\beta=2</span>) Ginibre matrix. Then <span class="math display">U(-1)-U(+1)\;=\;\mathbb{E}\log|\operatorname{per}A|-\mathbb{E}\log|\det A|\;=\;L_\beta(n)-\delta_{\operatorname{per}}(n),</span> with <span class="math inline">\delta_{\operatorname{per}}(n)=\tfrac12\log n!-\mathbb{E}\log|\operatorname{per}A|</span> and <span class="math display">L_1(n)=\tfrac12\log n!-\tfrac12\sum_{k=1}^n\bigl(\psi(\tfrac k2)+\log2\bigr),\qquad L_2(n)=\tfrac12\log n!-\tfrac12\sum_{k=1}^n\psi(k),</span> where <span class="math inline">\psi</span> is the digamma function. For <span class="math inline">n\ge3</span>, <span class="math display">0\;&lt;\;U(-1)-U(+1)\;&lt;\;L_\beta(n)\;=\;\frac{1}{2\beta}\log n+C_\beta+O(1/n),</span> with <span class="math inline">C_1=0.5271\ldots</span> and <span class="math inline">C_2=0.2095\ldots</span>. For <span class="math inline">n\in\{1,2\}</span>, <span class="math inline">U(-1)=U(+1)</span>.</em></p>
+</div>
+<p>The theorem has three ingredients. The first is an exact identity: the leading coefficient of <span class="math inline">G_A</span> is <span class="math inline">\prod_ia_{ii}</span>, so <span class="math inline">\sum_k\log|c-\zeta_k|=\log|G_A(c)|-\log|\prod_i a_{ii}|</span> for every sample, and the potential difference between two points is the difference of the expected log-moduli there (Theorem <a href="#thm:identity">3.1</a>). The second is the Bartlett decomposition, which computes <span class="math inline">\mathbb{E}\log|\det A|</span> exactly; Jensen’s inequality gives the upper bound. The third is the Laplace-transform order <span class="math inline">|\det A|^2\le_{\mathrm{Lt}}|\operatorname{per}A|^2</span> of Koehler and Leung <span class="cite">[<a href="#ref-KL26b">17</a>]</span>, which through Frullani’s integral gives the lower bound; strictness needs the laws of <span class="math inline">|\operatorname{per}A|^2</span> and <span class="math inline">|\det A|^2</span> to differ, and we prove that they do for every <span class="math inline">n\ge3</span> with an explicit sixth-moment witness (Lemma <a href="#lem:sixth">3.6</a>). We stress that the analytic heart of the lower bound is the Koehler–Leung comparison: given it, the inequality <span class="math inline">\mathbb{E}\log|\operatorname{per}A|\ge\mathbb{E}\log|\det A|</span> is two lines, and Koehler and Leung already observe that the laws differ at <span class="math inline">n=3</span>. What is new here is the reading of this inequality as a statement about zeros in the cycle weight, its exact two-sided form, strictness for all <span class="math inline">n\ge3</span>, and the local and numerical picture around it.</p>
+<p><span id="anticoncentration." class="run-in"><strong>Anticoncentration.</strong></span> Theorem <a href="#thm:main">1.1</a> is a dictionary. The excess at the determinant point equals the determinant’s log-deficit, which is known exactly and grows like <span class="math inline">\frac1{2\beta}\log n</span>, minus the permanent’s log-deficit. The permanent anticoncentration conjecture of Aaronson and Arkhipov <span class="cite">[<a href="#ref-AA13">1</a>]</span>, now proved by Koehler and Leung <span class="cite">[<a href="#ref-KL26b">17</a>]</span>, controls <span class="math inline">\log|\operatorname{per}A|</span> up to <span class="math inline">O_P(\log n)</span>; whether the zero excess tends to infinity is the finer question of whether <span class="math inline">\delta_{\operatorname{per}}(n)</span> stays below <span class="math inline">L_\beta(n)</span> by an unbounded amount (Corollary <a href="#cor:dict">3.7</a>). Our data are consistent with this: between <span class="math inline">n=8</span> and <span class="math inline">n=24</span> the determinant’s deficit <span class="math inline">L_1(n)</span> grows by <span class="math inline">0.54</span> while <span class="math inline">\delta_{\operatorname{per}}(n)</span> grows by only about <span class="math inline">0.1</span> and appears to level off near <span class="math inline">1.5</span>, and the excess grows from <span class="math inline">0.04</span> at <span class="math inline">n=4</span> to <span class="math inline">0.62</span> at <span class="math inline">n=24</span> in the real case (Table <a href="#tab:deficit">1</a>).</p>
+<p><span id="local-statements-and-numerics." class="run-in"><strong>Local statements and numerics.</strong></span> Theorem <a href="#thm:main">1.1</a> is about a global, logarithmically weighted count; the local statements below are conditional or numerical. The expected zero measure is <span class="math inline">\frac1{2\pi}\Delta\mathbb{E}\log|G_A|</span>, and the kernel part of <span class="math inline">\mathbb{E}\log|G_A|</span> is radial, so the local asymmetry of the zero density is <span class="math inline">\frac1{2\pi}\Delta</span> of the log-deficit profile <span class="math inline">D(z)=\mathbb{E}\log|G_A(z)|-\frac12\log\mathbb{E}|G_A(z)|^2</span> (Proposition <a href="#prop:local">4.1</a>). A Jensen-type identity splits the local excess in a disc around <span class="math inline">\pm1</span> into the global term of Theorem <a href="#thm:main">1.1</a> and a circle term, and under a tightness hypothesis that our data support the local excess also grows (Corollary <a href="#cor:local">4.3</a>). Numerically, at <span class="math inline">n=10</span> with <span class="math inline">40{,}000</span> real Gaussian samples there are <span class="math inline">21\%</span> more zeros within distance <span class="math inline">0.5</span> of <span class="math inline">-1</span> than of <span class="math inline">+1</span> (paired <span class="math inline">z=22.5</span>) and <span class="math inline">40\%</span> more within <span class="math inline">0.1</span>, while a Gaussian null model with the same covariance shows no asymmetry (Table <a href="#tab:counts">2</a>).</p>
+<p><span id="sign-matrices." class="run-in"><strong>Sign matrices.</strong></span> For <span class="math inline">A\in\{\pm1\}^{n\times n}</span> the leading coefficient of <span class="math inline">G_A</span> has modulus <span class="math inline">1</span>, so <span class="math inline">\prod_k|1+\zeta_k|=|\det A|</span>, which is <span class="math inline">0</span> or a multiple of <span class="math inline">2^{n-1}</span>. Hence the zeros of a nonsingular sign matrix have geometric-mean distance at least <span class="math inline">2</span> from <span class="math inline">-1</span> (Proposition <a href="#prop:sign">5.1</a>), while singular sign matrices put a zero exactly at <span class="math inline">-1</span>. The <span class="math inline">\pm1</span> ensemble is thus governed by arithmetic, not by the Gaussian mechanism.</p>
+<p><span id="complexity-reading." class="run-in"><strong>Complexity reading.</strong></span> We do not prove a complexity separation. What the results do show is where the special structure of the determinant appears in the zeros. The Bartlett decomposition is Gaussian elimination run on a random matrix: <span class="math inline">|\det A|</span> is a product of <span class="math inline">n</span> independent pivots, so its log-fluctuations add up, and the log-deficit <span class="math inline">L_\beta(n)</span> is the sum of <span class="math inline">n</span> per-pivot deficits of size about <span class="math inline">\frac1{2\beta k}</span>. The permanent has no such factorisation and, by Koehler–Leung, is at least as anticoncentrated as the determinant. Theorem <a href="#thm:main">1.1</a> says that the difference between these two behaviours is exactly the excess crowding of zeros at the determinant point. In this logarithmic sense the easy point is a zero attractor: easiness here comes from algebra (elimination), not from an absence of nearby zeros. Section <a href="#sec:complexity">7</a> records what can be said honestly: the whole line <span class="math inline">s\mapsto F_A(s)</span> is VNP-complete as a bivariate family and <span class="math inline">s=-1</span> is its only nonzero point known to be in VP (Proposition <a href="#prop:vnp">7.1</a>); the first derivative at the determinant point is already VNP-complete and #P-hard, by a gadget that plants <span class="math inline">\operatorname{per}(B)</span> next to a zero at <span class="math inline">s=-1</span> (Theorem <a href="#thm:planted">7.3</a>); and on planar bipartite graphs the line becomes the double-dimer model, where <span class="math inline">s=\pm1</span> are both free-fermion points and hardness sits in between (Remark <a href="#rem:dimer">7.4</a>).</p>
+<p><span id="related-work." class="run-in"><strong>Related work.</strong></span> Koehler and Leung study the <span class="math inline">\alpha</span>-characteristic polynomial <span class="math inline">\det_\alpha(zI-M)</span> of a Wigner matrix and its zeros in <span class="math inline">z</span> <span class="cite">[<a href="#ref-KL26c">18</a>]</span>, and the zeros of <span class="math inline">\operatorname{per}(zJ+W)</span> in <span class="math inline">z</span> for Barvinok-style approximation of random permanents <span class="cite">[<a href="#ref-KL26a">16</a>]</span>, following Eldar and Mehraban <span class="cite">[<a href="#ref-EM18">9</a>]</span>. There, with the convention <span class="math inline">\alpha^{n-\operatorname{cyc}}</span>, the second moments at <span class="math inline">\alpha=\pm1</span> agree up to the rotation <span class="math inline">z\mapsto iz</span> while the zero sets in <span class="math inline">z</span> differ. Aaronson and Arkhipov <span class="cite">[<a href="#ref-AA13">1</a>]</span> discussed the near-lognormal shape of <span class="math inline">|\operatorname{per}A|</span> and proved <span class="math inline">\mathbb{E}|\operatorname{per}A|^4=\mathbb{E}|\det A|^4</span> in the complex case; Nezami <span class="cite">[<a href="#ref-Nez21">13</a>]</span> computed higher permanent moments, and Rivin <span class="cite">[<a href="#ref-Riv26">14</a>]</span> compared the distributions of <span class="math inline">\log|\operatorname{per}A|</span> and <span class="math inline">\log|\det A|</span> numerically. We found no prior study of the zeros of <span class="math inline">\alpha\mapsto\operatorname{per}_\alpha(A)</span> for random <span class="math inline">A</span>. The integrability of <span class="math inline">\log|p(A)|</span> for Gaussian polynomials follows from Carbery–Wright <span class="cite">[<a href="#ref-CW01">6</a>]</span>; the central limit theorem for <span class="math inline">\log|\det A|</span> is due to Girko <span class="cite">[<a href="#ref-Gir79">11</a>]</span> and, for general entries, to Nguyen and Vu <span class="cite">[<a href="#ref-NV14">23</a>]</span>; for Bernoulli matrices, <span class="math inline">|\operatorname{per}A|=n^{(1/2+o(1))n}</span> with high probability by Tao and Vu <span class="cite">[<a href="#ref-TV09">26</a>]</span>.</p>
+<p><span id="organisation." class="run-in"><strong>Organisation.</strong></span> Section <a href="#sec:prelim">2</a> collects the algebra and the second moments. Section <a href="#sec:potential">3</a> proves Theorem <a href="#thm:main">1.1</a>. Section <a href="#sec:local">4</a> gives the local version. Section <a href="#sec:sign">5</a> treats sign matrices. Section <a href="#sec:numerics">6</a> reports the numerics and Section <a href="#sec:complexity">7</a> the complexity discussion and open problems. Code and logs are in the ancillary files (<code>anc/code/</code>).</p>
+</section>
+<section id="sec:prelim" class="level2">
+<h2><span class="secnum">2</span> Preliminaries</h2>
+<p>Write <span class="math inline">F_A(s)=\sum_{k=1}^nc_k(A)s^k</span> with <span class="math inline">c_k(A)=\sum_{\operatorname{cyc}(\sigma)=k}\operatorname{wt}(\sigma)</span>, and <span class="math inline">G_A(s)=F_A(s)/s=\sum_{k=1}^nc_k(A)s^{k-1}</span>. Then <span class="math inline">c_1=\operatorname{ham}</span>, <span class="math inline">c_n=\prod_ia_{ii}</span> (the identity is the only permutation with <span class="math inline">n</span> cycles), and <span class="math inline">G_A(0)=\operatorname{ham}(A)</span>. Throughout, a <em>real Ginibre</em> matrix has i.i.d. <span class="math inline">N(0,1)</span> entries and a <em>complex Ginibre</em> matrix has i.i.d. standard complex Gaussian entries with <span class="math inline">\mathbb{E}|a_{ij}|^2=1</span>. Let <span class="math inline">c(n,k)</span> be the unsigned Stirling numbers of the first kind, so that <span class="math inline">\sum_kc(n,k)x^k=x(x+1)\cdots(x+n-1)</span>.</p>
+<div id="prop:cov" class="proposition theorem-like">
+<p><strong>Proposition 2.1</strong> (Second moments; folklore).  <em>For a complex Ginibre matrix, <span class="math inline">\mathbb{E}c_j(A)\overline{c_k(A)}=\delta_{jk}\,c(n,k)</span> and <span class="math display">\mathbb{E}F_A(s)\overline{F_A(t)}=\prod_{j=0}^{n-1}(s\bar t+j).</span> For a real Ginibre matrix the same holds with <span class="math inline">\mathbb{E}F_A(s)F_A(t)=\prod_{j=0}^{n-1}(st+j)</span>. In particular <span class="math inline">\mathbb{E}|\operatorname{per}A|^2=\mathbb{E}|\det A|^2=n!</span> and <span class="math inline">\mathbb{E}|\operatorname{ham}A|^2=(n-1)!</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> <span class="math inline">\mathbb{E}\operatorname{wt}(\sigma)\overline{\operatorname{wt}(\tau)}=\prod_i\mathbb{E}a_{i\sigma(i)}\overline{a_{i\tau(i)}}</span> vanishes unless <span class="math inline">\sigma(i)=\tau(i)</span> for all <span class="math inline">i</span>, and equals <span class="math inline">1</span> if <span class="math inline">\sigma=\tau</span>. So <span class="math inline">\mathbb{E}c_j\bar c_k=\delta_{jk}\#\{\sigma:\operatorname{cyc}\sigma=k\}=\delta_{jk}c(n,k)</span>, and summing gives the kernel. The real case is identical. ◻</p>
+</div>
+<p>The kernel is the reason the Gaussian picture is symmetric. Let <span class="math inline">\mathcal G(s)=\sum_k\gamma_ks^{k-1}</span> with independent centred (real or complex) Gaussian <span class="math inline">\gamma_k</span> of variance <span class="math inline">c(n,k)</span>; it has the same covariance as <span class="math inline">G_A</span>. Since <span class="math inline">(\gamma_k)\overset{d}{=}((-1)^{k}\gamma_k)</span>, the zero set of <span class="math inline">\mathcal G</span> is invariant in law under <span class="math inline">s\mapsto-s</span>, and <span class="math inline">\mathbb{E}\log|\mathcal G(z)|-\frac12\log\mathbb{E}|\mathcal G(z)|^2=\mathbb{E}\log|\xi|</span> is constant in <span class="math inline">z</span> in the complex case (<span class="math inline">-\frac{\gamma}2</span>, <span class="math inline">\gamma</span> Euler’s constant) and constant on the real axis in the real case (<span class="math inline">-\frac12(\gamma+\log2)</span>); for real coefficients and non-real <span class="math inline">z</span> it depends on <span class="math inline">z</span> only through the ratio <span class="math inline">|\mathbb{E}\mathcal G(z)^2|/\mathbb{E}|\mathcal G(z)|^2</span>, which is invariant under <span class="math inline">z\mapsto-z</span>. We call <span class="math inline">\mathcal G</span> the <em>Gaussian null</em>.</p>
+<div id="prop:add" class="proposition theorem-like">
+<p><strong>Proposition 2.2</strong> (Additivity; see <span class="cite">[<a href="#ref-MM06">21</a>, <a href="#ref-Fre10">10</a>, <a href="#ref-Cra13">7</a>]</span>).  <em>For all <span class="math inline">\alpha,\beta\in\mathbb{C}</span>, <span class="math inline">\operatorname{per}_{\alpha+\beta}(A)=\sum_{S\subseteq[n]}\operatorname{per}_\alpha(A_S)\operatorname{per}_\beta(A_{[n]\setminus S})</span>, where <span class="math inline">A_S</span> is the principal submatrix on <span class="math inline">S</span> and <span class="math inline">\operatorname{per}_\alpha</span> of the empty matrix is <span class="math inline">1</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Expand <span class="math inline">(\alpha+\beta)^{\operatorname{cyc}\sigma}</span> by colouring each cycle of <span class="math inline">\sigma</span> with <span class="math inline">\alpha</span> or <span class="math inline">\beta</span>; <span class="math inline">S</span> is the union of the <span class="math inline">\alpha</span>-coloured cycles. ◻</p>
+</div>
+</section>
+<section id="sec:potential" class="level2">
+<h2><span class="secnum">3</span> The potential identity and the main theorem</h2>
+<section id="an-exact-identity" class="level3">
+<h3><span class="secnum">3.1</span> An exact identity</h3>
+<p>When <span class="math inline">\prod_ia_{ii}\ne0</span>, <span class="math inline">G_A</span> has degree exactly <span class="math inline">n-1</span>; let <span class="math inline">\zeta_1,\dots,\zeta_{n-1}</span> be its zeros with multiplicity, and define <span class="math inline">U_A(c)=\sum_k\log(1/|c-\zeta_k|)\in(-\infty,+\infty]</span> and <span class="math inline">U(c)=\mathbb{E}U_A(c)</span>.</p>
+<div id="thm:identity" class="theorem theorem-like">
+<p><strong>Theorem 3.1</strong> (Potential identity).  <em>Let <span class="math inline">A</span> be a random matrix with <span class="math inline">\prod_ia_{ii}\neq0</span> almost surely, and let <span class="math inline">c\in\mathbb{C}</span>. Then, almost surely, <span id="eq:identity"><span class="math display">
+U_A(c)=\log\Bigl|\prod_ia_{ii}\Bigr|-\log|G_A(c)|.
+\tag{2}</span></span> If moreover <span class="math inline">\mathbb{E}\bigl|\log|a_{ii}|\bigr|&lt;\infty</span> for all <span class="math inline">i</span> and <span class="math inline">\mathbb{E}\bigl|\log|G_A(c)|\bigr|&lt;\infty</span>, then <span class="math inline">U(c)</span> is finite and <span class="math inline">U(c)=\sum_i\mathbb{E}\log|a_{ii}|-\mathbb{E}\log|G_A(c)|</span>. In particular, whenever the expectations are finite, <span class="math display">\begin{aligned}
+U(-1)-U(+1)&amp;=\mathbb{E}\log|\operatorname{per}A|-\mathbb{E}\log|\det A|,\\
+U(0)-U(\pm1)&amp;=\mathbb{E}\log|F_A(\pm1)|-\mathbb{E}\log|\operatorname{ham}A|.
+\end{aligned}</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> <span class="math inline">G_A(s)=\prod_ia_{ii}\prod_k(s-\zeta_k)</span>; take <span class="math inline">\log|\cdot|</span> at <span class="math inline">s=c</span>, use <span class="math inline">|G_A(\pm1)|=|F_A(\pm1)|</span> and <span class="math inline">G_A(0)=\operatorname{ham}A</span>, and take expectations. ◻</p>
+</div>
+<p>The identity holds sample by sample; <code>checks.py</code> (item 5) confirms it to <span class="math inline">10^{-10}</span>, and <code>analyze.py</code> to <span class="math inline">10^{-11}</span> over <span class="math inline">200</span> samples per ensemble.</p>
+<div id="lem:int" class="lemma theorem-like">
+<p><strong>Lemma 3.2</strong> (Integrability).  <em>If <span class="math inline">A</span> is real or complex Ginibre and <span class="math inline">p</span> is a polynomial in the entries that is not identically zero, then <span class="math inline">\mathbb{E}|\log|p(A)||&lt;\infty</span>. In particular all expectations in Theorem <a href="#thm:identity">3.1</a> are finite for <span class="math inline">c\in\{-1,0,1\}</span>, and for every <span class="math inline">c</span> with <span class="math inline">G_A(c)\not\equiv0</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The upper tail is controlled by <span class="math inline">\mathbb{E}\log_+|p|\le\frac12\log(1+\mathbb{E}|p|^2)</span>. For the lower tail, write <span class="math inline">p=q_1+iq_2</span> with <span class="math inline">q_1,q_2</span> real polynomials of degree at most <span class="math inline">d=\deg p</span> in the <span class="math inline">\beta n^2</span> real Gaussian coordinates. Since <span class="math inline">\mathbb{E}q_1^2+\mathbb{E}q_2^2=\mathbb{E}|p|^2</span>, one of them, say <span class="math inline">q</span>, has <span class="math inline">\mathbb{E}q^2\ge\frac12\mathbb{E}|p|^2&gt;0</span>, and <span class="math inline">|p|\ge|q|</span>. By the Carbery–Wright inequality <span class="cite">[<a href="#ref-CW01">6</a>]</span>, <span class="math inline">\Pr(|q|\le\varepsilon\,(\mathbb{E}q^2)^{1/2})\le C\,d\,\varepsilon^{1/d}</span> with an absolute constant <span class="math inline">C</span>, so <span id="eq:cw"><span class="math display">
+\mathbb{E}\log_-|p|\;\le\;\log_-\bigl(\tfrac12\mathbb{E}|p|^2\bigr)^{1/2}+C&#39;_d .
+\tag{3}</span></span> For <span class="math inline">p=G_A(z)</span> we have <span class="math inline">\mathbb{E}|G_A(z)|^2=K(z)=\prod_{j=1}^{n-1}(|z|^2+j)\ge(n-1)!</span> (Proposition <a href="#prop:cov">2.1</a>), so the bound <a href="#eq:cw">(3)</a> is uniform in <span class="math inline">z\in\mathbb{C}</span>. ◻</p>
+</div>
+</section>
+<section id="the-determinant-side-bartlett" class="level3">
+<h3><span class="secnum">3.2</span> The determinant side: Bartlett</h3>
+<div id="lem:bartlett" class="lemma theorem-like">
+<p><strong>Lemma 3.3</strong> (Bartlett; Goodman <span class="cite">[<a href="#ref-Goo63">12</a>]</span>).  <em>If <span class="math inline">A</span> is real Ginibre, <span class="math inline">|\det A|^2\overset{d}{=}\prod_{k=1}^n\chi^2_k</span> with independent factors; if <span class="math inline">A</span> is complex Ginibre, <span class="math inline">|\det A|^2\overset{d}{=}\prod_{k=1}^n\Gamma_k</span> with independent <span class="math inline">\Gamma_k\sim\mathrm{Gamma}(k,1)</span>. Consequently <span class="math inline">\mathbb{E}\log|\det A|=\frac12\log n!-L_\beta(n)</span> with <span class="math inline">L_\beta</span> as in Theorem <a href="#thm:main">1.1</a>, and <span class="math display">\operatorname{Var}\log|\det A|=\tfrac14\sum_{k=1}^n\psi&#39;(\tfrac k2)\ \ (\beta=1),\qquad \tfrac14\sum_{k=1}^n\psi&#39;(k)\ \ (\beta=2).</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> QR-decompose <span class="math inline">A</span> (Gram–Schmidt on the columns, i.e. elimination); the diagonal entries <span class="math inline">r_{kk}</span> of <span class="math inline">R</span> are independent with <span class="math inline">r_{kk}^2\sim\chi^2_{n-k+1}</span> (real) or <span class="math inline">\mathrm{Gamma}(n-k+1,1)</span> (complex), see <span class="cite">[<a href="#ref-Mui82">22</a>, Thm. 3.2.14]</span>. Use <span class="math inline">\mathbb{E}\log\chi^2_k=\psi(k/2)+\log2</span>, <span class="math inline">\mathbb{E}\log\Gamma_k=\psi(k)</span> and the corresponding variances <span class="math inline">\psi&#39;(k/2)</span> and <span class="math inline">\psi&#39;(k)</span>. ◻</p>
+</div>
+<p>From <span class="math inline">\psi(x)=\log x-\frac1{2x}+O(x^{-2})</span> we get <span class="math inline">\psi(k/2)+\log 2=\log k-\frac1k+O(k^{-2})</span> and <span class="math inline">\psi(k)=\log k-\frac1{2k}+O(k^{-2})</span>, hence <span class="math inline">L_1(n)=\frac12\log n+C_1+O(1/n)</span> and <span class="math inline">L_2(n)=\frac14\log n+C_2+O(1/n)</span>; the constants are evaluated in <code>checks.py</code> (item 4). Likewise <span class="math inline">\operatorname{Var}\log|\det A|=\frac{1}{2\beta}\log n+O(1)</span>. Since the mean of <span class="math inline">\log|\det A|-\frac12\log n!</span> is <span class="math inline">-\frac1{2\beta}\log n+O(1)</span> and its standard deviation is <span class="math inline">O(\sqrt{\log n})</span>, Chebyshev’s inequality gives <span class="math inline">\log|\det A|-\frac12\log n!\to-\infty</span> in probability. (For general i.i.d. entries, the CLT for <span class="math inline">\log|\det A|</span> is due to Nguyen and Vu <span class="cite">[<a href="#ref-NV14">23</a>]</span>.)</p>
+</section>
+<section id="the-permanent-side-laplace-order" class="level3">
+<h3><span class="secnum">3.3</span> The permanent side: Laplace order</h3>
+<p>For nonnegative random variables, <span class="math inline">X\le_{\mathrm{Lt}}Y</span> means <span class="math inline">\mathbb{E}e^{-tX}\ge\mathbb{E}e^{-tY}</span> for all <span class="math inline">t\ge0</span>.</p>
+<div id="thm:KL" class="theorem theorem-like">
+<p><strong>Theorem 3.4</strong> (Koehler–Leung <span><span class="cite">[<a href="#ref-KL26b">17</a>, Thm. 1.5]</span></span>).  <em>For real and complex Ginibre matrices and every <span class="math inline">n\ge1</span>, <span class="math inline">|\det A|^2\le_{\mathrm{Lt}}|\operatorname{per}A|^2</span>.</em></p>
+</div>
+<div id="lem:frullani" class="lemma theorem-like">
+<p><strong>Lemma 3.5</strong> (Frullani).  <em>If <span class="math inline">X,Y&gt;0</span> almost surely with <span class="math inline">\mathbb{E}|\log X|,\mathbb{E}|\log Y|&lt;\infty</span>, then <span class="math display">\mathbb{E}\log Y-\mathbb{E}\log X=\int_0^\infty\bigl(\mathbb{E}e^{-tX}-\mathbb{E}e^{-tY}\bigr)\frac{dt}t,</span> the integral converging absolutely.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> For <span class="math inline">x&gt;0</span>, <span class="math inline">\log x=\int_0^\infty(e^{-t}-e^{-tx})\,dt/t</span> (Frullani), and the integrand has the constant sign of <span class="math inline">\log x</span>, so <span class="math inline">\int_0^\infty|e^{-t}-e^{-tx}|\,dt/t=|\log x|</span>. By Tonelli, <span class="math inline">\int_0^\infty\mathbb{E}|e^{-t}-e^{-tX}|\,dt/t=\mathbb{E}|\log X|&lt;\infty</span>, so Fubini gives <span class="math inline">\mathbb{E}\log X=\int_0^\infty(e^{-t}-\mathbb{E}e^{-tX})\,dt/t</span> with absolute convergence. Subtract the same identity for <span class="math inline">X</span> from the one for <span class="math inline">Y</span>. ◻</p>
+</div>
+<div id="lem:sixth" class="lemma theorem-like">
+<p><strong>Lemma 3.6</strong> (Sixth moments separate <span class="math inline">\operatorname{per}</span> and <span class="math inline">\det</span>).  <em>For every <span class="math inline">n\ge3</span>, <span class="math inline">\mathbb{E}|\operatorname{per}A|^6&gt;\mathbb{E}|\det A|^6</span> for real and for complex Ginibre <span class="math inline">A</span>. In particular <span class="math inline">|\operatorname{per}A|^2</span> and <span class="math inline">|\det A|^2</span> do not have the same law.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> <em>Real case.</em> Expanding, <span class="math display">\mathbb{E}\operatorname{per}(A)^6=\sum_{\sigma_1,\dots,\sigma_6\in S_n}w(\sigma),\qquad \mathbb{E}\det(A)^6=\sum_{\sigma_1,\dots,\sigma_6}\varepsilon(\sigma)\,w(\sigma),</span> where <span class="math inline">\varepsilon(\sigma)=\prod_r\operatorname{sgn}\sigma_r</span> and <span class="math inline">w(\sigma)=\mathbb{E}\prod_r\operatorname{wt}(\sigma_r)=\prod_{i,j}m_{k_{ij}}</span>, with <span class="math inline">k_{ij}=\#\{r:\sigma_r(i)=j\}</span> and <span class="math inline">m_k=\mathbb{E}g^k\ge0</span> the Gaussian moments. Thus <span class="math inline">\mathbb{E}\operatorname{per}^6-\mathbb{E}\det^6=2\sum_{\varepsilon(\sigma)=-1}w(\sigma)</span>, and it suffices to find one <span class="math inline">6</span>-tuple with <span class="math inline">\varepsilon=-1</span> and <span class="math inline">w&gt;0</span>. For <span class="math inline">n=3</span> take <span class="math inline">(\sigma_1,\dots,\sigma_6)</span> to be the six elements of <span class="math inline">S_3</span>: three of them are transpositions, so <span class="math inline">\varepsilon=-1</span>, and every row <span class="math inline">i</span> is sent to every column <span class="math inline">j</span> by exactly two of them, so <span class="math inline">k_{ij}=2</span> and <span class="math inline">w=m_2^9=1</span>. For <span class="math inline">n&gt;3</span> extend each <span class="math inline">\sigma_r</span> by fixing <span class="math inline">4,\dots,n</span>; the signs are unchanged and <span class="math inline">w</span> is multiplied by <span class="math inline">m_6^{\,n-3}=15^{n-3}&gt;0</span>.</p>
+<p><em>Complex case.</em> Now <span class="math inline">\mathbb{E}|\operatorname{per}A|^6=\sum_{\sigma_1,\sigma_2,\sigma_3,\tau_1,\tau_2,\tau_3}w(\sigma,\tau)</span> with <span class="math inline">w(\sigma,\tau)=\mathbb{E}\prod_r\operatorname{wt}(\sigma_r)\overline{\operatorname{wt}(\tau_r)}=\prod_i\mathbf 1[k_{i\cdot}(\sigma)=k_{i\cdot}(\tau)]\prod_jk_{ij}(\sigma)!\ge0</span>, and <span class="math inline">\mathbb{E}|\det A|^6</span> is the same sum weighted by <span class="math inline">\prod_r\operatorname{sgn}\sigma_r\operatorname{sgn}\tau_r</span>. For <span class="math inline">n=3</span> take <span class="math inline">\sigma=(\mathrm{id},(123),(132))</span> and <span class="math inline">\tau=((12),(13),(23))</span>. In every row, each of <span class="math inline">\sigma</span> and <span class="math inline">\tau</span> hits every column once, so <span class="math inline">w=1</span>, and the sign is <span class="math inline">(-1)^3=-1</span>. Extending by fixed points multiplies <span class="math inline">w</span> by <span class="math inline">(3!)^{n-3}</span>. ◻</p>
+</div>
+<p>The exact values for <span class="math inline">n=3</span> are <span class="math inline">77040</span> vs. <span class="math inline">75600</span> (real), <span class="math inline">8784</span> vs. <span class="math inline">8640</span> (complex), and for <span class="math inline">n=4</span> (real) <span class="math inline">15482880</span> vs. <span class="math inline">14515200</span>; the determinant values agree with Lemma <a href="#lem:bartlett">3.3</a> (<code>moments6.c</code>, <code>moments6c.py</code>). For <span class="math inline">n=3</span> this is consistent with <span class="cite">[<a href="#ref-KL26b">17</a>, App. A]</span>, where the third moments of <span class="math inline">|\operatorname{per}|^2</span> and <span class="math inline">|\det|^2</span> are reported to differ.</p>
+</section>
+<section id="proof-of-theorem-thmmain" class="level3">
+<h3><span class="secnum">3.4</span> Proof of Theorem <a href="#thm:main">1.1</a></h3>
+<p>By Lemma <a href="#lem:int">3.2</a> and Theorem <a href="#thm:identity">3.1</a>, <span class="math inline">U(-1)-U(+1)=\mathbb{E}\log|\operatorname{per}A|-\mathbb{E}\log|\det A|</span>, and by Lemma <a href="#lem:bartlett">3.3</a> this equals <span class="math inline">\frac12\log n!-\delta_{\operatorname{per}}(n)-(\frac12\log n!-L_\beta(n))=L_\beta(n)-\delta_{\operatorname{per}}(n)</span>.</p>
+<p><em>Upper bound.</em> By Jensen and Proposition <a href="#prop:cov">2.1</a>, <span class="math inline">\mathbb{E}\log|\operatorname{per}A|^2\le\log\mathbb{E}|\operatorname{per}A|^2=\log n!</span>, strictly because <span class="math inline">|\operatorname{per}A|</span> is not almost surely constant. So <span class="math inline">\delta_{\operatorname{per}}(n)&gt;0</span> and <span class="math inline">U(-1)-U(+1)&lt;L_\beta(n)</span>.</p>
+<p><em>Lower bound.</em> Apply Lemma <a href="#lem:frullani">3.5</a> to <span class="math inline">X=|\det A|^2</span> and <span class="math inline">Y=|\operatorname{per}A|^2</span> (integrable logarithms by Lemma <a href="#lem:int">3.2</a>). By Theorem <a href="#thm:KL">3.4</a> the integrand <span class="math inline">\phi_X(t)-\phi_Y(t)</span>, <span class="math inline">\phi_Z(t)=\mathbb{E}e^{-tZ}</span>, is nonnegative, so <span class="math inline">U(-1)-U(+1)=\frac12(\mathbb{E}\log Y-\mathbb{E}\log X)\ge0</span>. For <span class="math inline">n\ge3</span>, Lemma <a href="#lem:sixth">3.6</a> shows that <span class="math inline">X</span> and <span class="math inline">Y</span> have different laws; since the Laplace transform determines the law of a nonnegative random variable, <span class="math inline">\phi_X(t_0)\ne\phi_Y(t_0)</span> for some <span class="math inline">t_0&gt;0</span>, hence <span class="math inline">\phi_X(t_0)&gt;\phi_Y(t_0)</span>, and by continuity the integrand is positive on a neighbourhood of <span class="math inline">t_0</span>. So the inequality is strict.</p>
+<p><em>Small <span class="math inline">n</span>.</em> For <span class="math inline">n=1</span>, <span class="math inline">G_A=a_{11}</span> has no zeros. For <span class="math inline">n=2</span>, <span class="math inline">\operatorname{per}A=a_{11}a_{22}+a_{12}a_{21}</span> and <span class="math inline">\det A=a_{11}a_{22}-a_{12}a_{21}</span> have the same law (flip the sign of <span class="math inline">a_{12}</span>), so <span class="math inline">U(-1)=U(+1)</span>.</p>
+<p>The asymptotics of <span class="math inline">L_\beta</span> were derived after Lemma <a href="#lem:bartlett">3.3</a>. 0◻</p>
+<div id="cor:dict" class="corollary theorem-like">
+<p><strong>Corollary 3.7</strong> (The dictionary).  <em>For real or complex Ginibre matrices, with <span class="math inline">\Delta(n)=U(-1)-U(+1)</span>:</em></p>
+<ol>
+<li><p><em><span class="item-label">(i)</span> <span class="math inline">\Delta(n)\to\infty</span> if and only if <span class="math inline">L_\beta(n)-\delta_{\operatorname{per}}(n)\to\infty</span>;</em></p></li>
+<li><p><em><span class="item-label">(ii)</span> if the permanent is <em>strongly log-anticoncentrated</em>, <span class="math inline">\delta_{\operatorname{per}}(n)=O(1)</span>, then <span class="math inline">\Delta(n)=\frac1{2\beta}\log n+O(1)</span>;</em></p></li>
+<li><p><em><span class="item-label">(iii)</span> unconditionally, <span class="math inline">0&lt;\Delta(n)&lt;\frac1{2\beta}\log n+C_\beta+O(1/n)</span> for <span class="math inline">n\ge3</span>.</em></p></li>
+</ol>
+</div>
+<div class="remark theorem-like">
+<p><strong>Remark 3.8</strong>.  The Koehler–Leung anticoncentration bound <span class="math inline">\Pr(|\operatorname{per}A|\le\varepsilon\sqrt{n!})\le Cn^{(\beta+2)/4}\varepsilon^\beta</span> <span class="cite">[<a href="#ref-KL26b">17</a>, Thm. 1.1]</span> gives, by integrating the lower tail, <span class="math inline">\delta_{\operatorname{per}}(n)\le\frac{\beta+2}{4\beta}\log n+O(1)</span>. This is weaker than the bound <span class="math inline">\delta_{\operatorname{per}}\le L_\beta</span> that Theorem <a href="#thm:KL">3.4</a> gives, so on the question of whether <span class="math inline">\Delta(n)\to\infty</span> the present anticoncentration results are silent. Numerically, <span class="math inline">\delta_{\operatorname{per}}(n)</span> rises from <span class="math inline">1.21</span> (<span class="math inline">n=4</span>) to <span class="math inline">1.46</span> (<span class="math inline">n=14</span>) and then stays within <span class="math inline">1.46</span>–<span class="math inline">1.53</span> up to <span class="math inline">n=24</span> (real), and from <span class="math inline">0.56</span> to about <span class="math inline">0.72</span> (complex); this is consistent with a bounded <span class="math inline">\delta_{\operatorname{per}}</span>, though over this range a slow growth like <span class="math inline">0.1\log n</span> fits about as well (Table <a href="#tab:deficit">1</a>).</p>
+</div>
+</section>
+</section>
+<section id="sec:local" class="level2">
+<h2><span class="secnum">4</span> Local statements</h2>
+<p>Let <span class="math inline">\mu_A=\sum_k\delta_{\zeta_k}</span> and <span class="math inline">\mu=\mathbb{E}\mu_A</span>, the first intensity of the zeros. Put <span class="math inline">K(z)=\mathbb{E}|G_A(z)|^2=\prod_{j=1}^{n-1}(|z|^2+j)</span> and define the <em>log-deficit profile</em> <span class="math display">D(z)=\mathbb{E}\log|G_A(z)|-\tfrac12\log K(z)\ \le 0 .</span> Then <span class="math inline">D(-1)=-L_\beta(n)</span>, <span class="math inline">D(1)=-\delta_{\operatorname{per}}(n)</span> and <span class="math inline">D(0)=-\delta_{\operatorname{ham}}(n)</span>, with <span class="math inline">\delta_{\operatorname{ham}}(n)=\frac12\log(n-1)!-\mathbb{E}\log|\operatorname{ham}A|</span>. For the Gaussian null, <span class="math inline">D</span> is even, <span class="math inline">D(-z)=D(z)</span> (and constant in the complex case).</p>
+<div id="prop:local" class="proposition theorem-like">
+<p><strong>Proposition 4.1</strong>.  <em>In the sense of distributions, <span class="math inline">\mu=\frac1{2\pi}\Delta\,\mathbb{E}\log|G_A|</span>, and <span class="math display">\mu-\mu\circ(z\mapsto -z)=\tfrac1{2\pi}\Delta\bigl[D(z)-D(-z)\bigr].</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> For each sample, <span class="math inline">\mu_A=\frac1{2\pi}\Delta\log|G_A|</span> (Poincaré–Lelong); integrate against a test function and use Fubini, which is justified because <span class="math inline">\mathbb{E}|\log|G_A(z)||</span> is locally bounded by <a href="#eq:cw">(3)</a> and <span class="math inline">\mathbb{E}\log_+|G_A(z)|\le\frac12\log(1+K(z))</span>; see <span class="cite">[<a href="#ref-HKPV09">15</a>, §2.4]</span>. The term <span class="math inline">\frac12\log K</span> is radial, so its Laplacian is invariant under <span class="math inline">z\mapsto-z</span>. ◻</p>
+</div>
+<p>For a disc <span class="math inline">B(c,r)</span> let <span class="math inline">J(c,r)=\mathbb{E}\sum_{|\zeta_k-c|&lt;r}\log\frac{r}{|\zeta_k-c|}\ge0</span>, the expected Jensen count, and let <span class="math inline">M(c,r)=\frac1{2\pi}\int_0^{2\pi}D(c+re^{i\theta})\,d\theta</span>.</p>
+<div id="prop:jensen" class="proposition theorem-like">
+<p><strong>Proposition 4.2</strong> (Local Jensen split).  <em>For <span class="math inline">0&lt;r&lt;1</span>, <span class="math display">J(-1,r)-J(1,r)\;=\;\bigl(U(-1)-U(1)\bigr)\;+\;\bigl(M(-1,r)-M(1,r)\bigr).</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Jensen’s formula for each sample gives <span class="math inline">J_A(c,r)=\frac1{2\pi}\int\log|G_A(c+re^{i\theta})|\,d\theta-\log|G_A(c)|</span>; take expectations and subtract the cases <span class="math inline">c=\pm1</span>. The kernel parts <span class="math inline">\frac1{2\pi}\int\frac12\log K(\pm1+re^{i\theta})\,d\theta</span> agree because <span class="math inline">K</span> is radial, and <span class="math inline">-\mathbb{E}\log|G_A(-1)|+\mathbb{E}\log|G_A(1)|=U(-1)-U(1)</span> by Theorem <a href="#thm:identity">3.1</a>. ◻</p>
+</div>
+<div id="cor:local" class="corollary theorem-like">
+<p><strong>Corollary 4.3</strong> (Conditional local growth).  <em>Fix <span class="math inline">0&lt;r&lt;1</span>.</em></p>
+<ol>
+<li><p><em><span class="item-label">(i)</span> If <span class="math inline">D\ge-C_r</span> on the circle <span class="math inline">|z+1|=r</span> for all <span class="math inline">n</span>, then <span class="math inline">J(-1,r)-J(1,r)\ge\Delta(n)-C_r</span>.</em></p></li>
+<li><p><em><span class="item-label">(ii)</span> If the circle averages <span class="math inline">Y_n=\frac1{2\pi}\int(\log|G_A|-\frac12\log K)(-1+re^{i\theta})\,d\theta</span> are tight from below, then <span class="math inline">\Pr(G_A\text{ has no zero in }B(-1,r))\to0</span>.</em></p></li>
+</ol>
+</div>
+<div class="proof">
+<p><em>Proof.</em> (i) Use <span class="math inline">D\le0</span> on the circle around <span class="math inline">+1</span> in Proposition <a href="#prop:jensen">4.2</a>. (ii) If <span class="math inline">G_A</span> has no zero in <span class="math inline">B(-1,r)</span>, then <span class="math inline">\log|G_A|</span> is harmonic there and <span class="math inline">\log|\det A|=\frac1{2\pi}\int\log|G_A(-1+re^{i\theta})|\,d\theta</span>, i.e. <span class="math inline">\log|\det A|-\frac12\log n!=Y_n+\kappa_n</span> with <span class="math inline">\kappa_n=\frac1{2\pi}\int\frac12\log K(-1+re^{i\theta})d\theta-\frac12\log K(-1)\ge0</span> by subharmonicity of <span class="math inline">\log K</span> (note <span class="math inline">K(-1)=n!</span>). The left side tends to <span class="math inline">-\infty</span> in probability (after Lemma <a href="#lem:bartlett">3.3</a>), the right side is tight from below. ◻</p>
+</div>
+<p>Hypothesis (ii) is supported by the data: on <span class="math inline">|z+1|=0.5</span> the mean of <span class="math inline">Y_n</span> moves only from <span class="math inline">-1.27</span> to <span class="math inline">-1.35</span> and its <span class="math inline">1\%</span> quantile stays at <span class="math inline">-4.0\pm0.05</span> for real <span class="math inline">n=8,\dots,16</span> (<code>analyze.log</code>). Hypothesis (i) is more delicate, since <span class="math inline">D(-1)\to-\infty</span> and the well may widen; on the circle of radius <span class="math inline">0.5</span> its mean <span class="math inline">M(-1,0.5)</span> drifts only from <span class="math inline">-1.27</span> to <span class="math inline">-1.35</span> over the same range. Proposition <a href="#prop:jensen">4.2</a> also explains why the local excess is smaller than <span class="math inline">\Delta(n)</span>: the circle term <span class="math inline">M(-1,r)-M(1,r)</span> is negative (between <span class="math inline">-0.11</span> and <span class="math inline">-0.20</span> at <span class="math inline">r=0.5</span>, real case) because <span class="math inline">D</span> is tilted, lower on the left half-line than on the right (Table <a href="#tab:profile">3</a>).</p>
+</section>
+<section id="sec:sign" class="level2">
+<h2><span class="secnum">5</span> Sign matrices</h2>
+<div id="prop:sign" class="proposition theorem-like">
+<p><strong>Proposition 5.1</strong>.  <em>Let <span class="math inline">A\in\{\pm1\}^{n\times n}</span>, <span class="math inline">n\ge2</span>, with zeros <span class="math inline">\zeta_1,\dots,\zeta_{n-1}</span> of <span class="math inline">G_A</span>. Then <span class="math inline">\prod_k|1+\zeta_k|=|\det A|</span> and <span class="math inline">\prod_k|1-\zeta_k|=|\operatorname{per}A|</span>. Consequently:</em></p>
+<ol>
+<li><p><em><span class="item-label">(i)</span> if <span class="math inline">\det A=0</span>, then <span class="math inline">-1</span> is a zero of <span class="math inline">G_A</span>;</em></p></li>
+<li><p><em><span class="item-label">(ii)</span> if <span class="math inline">\det A\ne0</span>, then <span class="math inline">2\le\bigl(\prod_k|1+\zeta_k|\bigr)^{1/(n-1)}\le n^{n/(2n-2)}</span>;</em></p></li>
+<li><p><em><span class="item-label">(iii)</span> if <span class="math inline">\operatorname{per}A\ne0</span>, then <span class="math inline">\bigl(\prod_k|1-\zeta_k|\bigr)^{1/(n-1)}\ge2^{(n-\lfloor\log_2n\rfloor-1)/(n-1)}</span>.</em></p></li>
+</ol>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The leading coefficient <span class="math inline">\prod a_{ii}</span> is <span class="math inline">\pm1</span>, so <a href="#eq:identity">(2)</a> gives the products. Subtracting the first row from the others makes rows <span class="math inline">2,\dots,n</span> even, so <span class="math inline">2^{n-1}\mid\det A</span>; Hadamard’s inequality gives <span class="math inline">|\det A|\le n^{n/2}</span>. Kräuter and Seifter <span class="cite">[<a href="#ref-KS84">20</a>]</span> proved <span class="math inline">2^{n-\lfloor\log_2n\rfloor-1}\mid\operatorname{per}A</span>. ◻</p>
+</div>
+<p>The lower bound <span class="math inline">2</span> in (ii) is attained (e.g. whenever <span class="math inline">|\det A|=2^{n-1}</span>; <code>checks.py</code>, item 7). For uniformly random sign matrices, <span class="math inline">\Pr(\det A=0)=(\frac12+o(1))^n</span> <span class="cite">[<a href="#ref-Tik20">25</a>]</span>, so for moderate <span class="math inline">n</span> an atom of zeros sits at <span class="math inline">-1</span>, while conditional on <span class="math inline">\det A\ne0</span> the arithmetic floor <span class="math inline">|\det A|\ge2^{n-1}</span> pushes zeros away from <span class="math inline">-1</span>. Both effects are visible in Table <a href="#tab:sign">4</a>: unconditionally there is an excess at <span class="math inline">-1</span>; conditional on nonsingularity there is a depletion at <span class="math inline">n=12</span>, where the floor <span class="math inline">2^{n-1}/\sqrt{n!}\approx0.094</span> is comparable to the typical small values of <span class="math inline">|\det A|/\sqrt{n!}</span>, and it turns into a Gaussian-like excess at <span class="math inline">n=14</span> and <span class="math inline">16</span>, where the floor drops to <span class="math inline">0.028</span> and <span class="math inline">0.007</span>. Any claim about sign matrices must therefore separate the arithmetic from the Gaussian mechanism.</p>
+</section>
+<section id="sec:numerics" class="level2">
+<h2><span class="secnum">6</span> Numerics</h2>
+<p><span id="method." class="run-in"><strong>Method.</strong></span> <code>flav.c</code> computes all coefficients <span class="math inline">c_k(A)</span> exactly in floating point by a subset dynamic programme: Hamiltonian-path sums from the least vertex give the cycle weight <span class="math inline">C(T)</span> of every vertex set <span class="math inline">T</span>, and <span class="math inline">P[S]=\sum_{T\ni\min S}s\,C(T)P[S\setminus T]</span> assembles cycle covers with their cycle count (<span class="math inline">O(3^nn)</span> time). It also computes <span class="math inline">\operatorname{per}A</span> (Glynn’s formula with a Gray code), <span class="math inline">\det A</span> (LU) and <span class="math inline">\operatorname{ham}A</span> (the same path DP). <code>verify.py</code> checks the coefficients against brute force over <span class="math inline">S_n</span> for <span class="math inline">n\le7</span> (maximal relative error <span class="math inline">3\cdot10^{-15}</span>). Zeros are computed with <code>numpy.roots</code>. All <span class="math inline">z</span>-scores are paired: for each sample we take the difference of the counts at <span class="math inline">-1</span> and <span class="math inline">+1</span>.</p>
+<div id="tab:deficit">
+<table>
+<caption><strong>Table 1.</strong> Log-deficits <span class="math inline">\delta_X=\frac12\log\mathbb{E}|X|^2-\mathbb{E}\log|X|</span>. <span class="math inline">L_\beta(n)=\delta_{\det}</span> is exact (Lemma <a href="#lem:bartlett">3.3</a>); the other columns are Monte Carlo means; the standard error of <span class="math inline">\delta_{\operatorname{per}}</span> is given in units of <span class="math inline">10^{-3}</span> in parentheses, and it is similar for <span class="math inline">\delta_{\operatorname{ham}}</span>. <span class="math inline">\Delta(n)=U(-1)-U(+1)</span> by Theorem <a href="#thm:main">1.1</a>. <span class="math inline">N</span> is the number of real samples (complex: comparable, see the log). For <span class="math inline">n\ge20</span> the Hamiltonian column was not computed.</caption>
+<tbody>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td colspan="4" style="text-align: center;">real Gaussian (<span class="math inline">\beta=1</span>)</td>
+<td colspan="4" style="text-align: center;">complex Gaussian (<span class="math inline">\beta=2</span>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">n</span></td>
+<td style="text-align: right;"><span class="math inline">N</span></td>
+<td style="text-align: center;"><span class="math inline">L_1(n)</span></td>
+<td style="text-align: center;"><span class="math inline">\delta_{\operatorname{per}}</span></td>
+<td style="text-align: center;"><span class="math inline">\Delta=L_1-\delta_{\operatorname{per}}</span></td>
+<td style="text-align: center;"><span class="math inline">\delta_{\operatorname{ham}}</span></td>
+<td style="text-align: center;"><span class="math inline">L_2(n)</span></td>
+<td style="text-align: center;"><span class="math inline">\delta_{\operatorname{per}}</span></td>
+<td style="text-align: center;"><span class="math inline">\Delta</span></td>
+<td style="text-align: center;"><span class="math inline">\delta_{\operatorname{ham}}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">44000</td>
+<td style="text-align: center;">1.243</td>
+<td style="text-align: center;">1.208(7)</td>
+<td style="text-align: center;">0.036</td>
+<td style="text-align: center;">1.336</td>
+<td style="text-align: center;">0.577</td>
+<td style="text-align: center;">0.560(4)</td>
+<td style="text-align: center;">0.017</td>
+<td style="text-align: center;">0.611</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">44000</td>
+<td style="text-align: center;">1.350</td>
+<td style="text-align: center;">1.269(7)</td>
+<td style="text-align: center;">0.081</td>
+<td style="text-align: center;">1.349</td>
+<td style="text-align: center;">0.628</td>
+<td style="text-align: center;">0.591(4)</td>
+<td style="text-align: center;">0.038</td>
+<td style="text-align: center;">0.621</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">44000</td>
+<td style="text-align: center;">1.438</td>
+<td style="text-align: center;">1.313(7)</td>
+<td style="text-align: center;">0.125</td>
+<td style="text-align: center;">1.363</td>
+<td style="text-align: center;">0.671</td>
+<td style="text-align: center;">0.621(4)</td>
+<td style="text-align: center;">0.051</td>
+<td style="text-align: center;">0.626</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">44000</td>
+<td style="text-align: center;">1.578</td>
+<td style="text-align: center;">1.388(7)</td>
+<td style="text-align: center;">0.190</td>
+<td style="text-align: center;">1.354</td>
+<td style="text-align: center;">0.740</td>
+<td style="text-align: center;">0.659(4)</td>
+<td style="text-align: center;">0.080</td>
+<td style="text-align: center;">0.630</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">44000</td>
+<td style="text-align: center;">1.687</td>
+<td style="text-align: center;">1.423(7)</td>
+<td style="text-align: center;">0.264</td>
+<td style="text-align: center;">1.339</td>
+<td style="text-align: center;">0.793</td>
+<td style="text-align: center;">0.679(4)</td>
+<td style="text-align: center;">0.115</td>
+<td style="text-align: center;">0.630</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">44000</td>
+<td style="text-align: center;">1.777</td>
+<td style="text-align: center;">1.437(7)</td>
+<td style="text-align: center;">0.340</td>
+<td style="text-align: center;">1.338</td>
+<td style="text-align: center;">0.838</td>
+<td style="text-align: center;">0.696(4)</td>
+<td style="text-align: center;">0.141</td>
+<td style="text-align: center;">0.624</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">44000</td>
+<td style="text-align: center;">1.853</td>
+<td style="text-align: center;">1.461(7)</td>
+<td style="text-align: center;">0.392</td>
+<td style="text-align: center;">1.321</td>
+<td style="text-align: center;">0.875</td>
+<td style="text-align: center;">0.707(4)</td>
+<td style="text-align: center;">0.168</td>
+<td style="text-align: center;">0.612</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">4000</td>
+<td style="text-align: center;">1.919</td>
+<td style="text-align: center;">1.456(23)</td>
+<td style="text-align: center;">0.462</td>
+<td style="text-align: center;">1.308</td>
+<td style="text-align: center;">0.908</td>
+<td style="text-align: center;">0.717(14)</td>
+<td style="text-align: center;">0.191</td>
+<td style="text-align: center;">0.607</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">4000</td>
+<td style="text-align: center;">1.949</td>
+<td style="text-align: center;">1.484(23)</td>
+<td style="text-align: center;">0.465</td>
+<td style="text-align: center;">1.319</td>
+<td style="text-align: center;">0.923</td>
+<td style="text-align: center;">0.726(14)</td>
+<td style="text-align: center;">0.197</td>
+<td style="text-align: center;">0.622</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">4000</td>
+<td style="text-align: center;">1.977</td>
+<td style="text-align: center;">1.466(22)</td>
+<td style="text-align: center;">0.511</td>
+<td style="text-align: center;">1.272</td>
+<td style="text-align: center;">0.937</td>
+<td style="text-align: center;">0.715(14)</td>
+<td style="text-align: center;">0.222</td>
+<td style="text-align: center;">0.616</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: center;">2.029</td>
+<td style="text-align: center;">1.532(29)</td>
+<td style="text-align: center;">0.498</td>
+<td style="text-align: center;">1.302</td>
+<td style="text-align: center;">0.963</td>
+<td style="text-align: center;">0.742(21)</td>
+<td style="text-align: center;">0.221</td>
+<td style="text-align: center;">0.612</td>
+</tr>
+<tr>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">1500</td>
+<td style="text-align: center;">2.076</td>
+<td style="text-align: center;">1.472(35)</td>
+<td style="text-align: center;">0.604</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.986</td>
+<td style="text-align: center;">0.715(23)</td>
+<td style="text-align: center;">0.271</td>
+<td style="text-align: center;">–</td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">1500</td>
+<td style="text-align: center;">2.120</td>
+<td style="text-align: center;">1.496(37)</td>
+<td style="text-align: center;">0.624</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">1.007</td>
+<td style="text-align: center;">0.739(24)</td>
+<td style="text-align: center;">0.269</td>
+<td style="text-align: center;">–</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="tab:counts">
+<table>
+<caption><strong>Table 2.</strong> Zeros of <span class="math inline">G_A</span> within distance <span class="math inline">r</span> of <span class="math inline">-1</span> (<span class="math inline">N_{-1}</span>) and of <span class="math inline">+1</span> (<span class="math inline">N_{+1}</span>). “null” is the Gaussian null with the same covariance (<span class="math inline">20{,}000</span> samples), for which the ratio is <span class="math inline">1</span> in law.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">ens.</th>
+<th style="text-align: left;"><span class="math inline">n</span></th>
+<th style="text-align: right;"><span class="math inline">N</span></th>
+<th style="text-align: center;"><span class="math inline">r</span></th>
+<th style="text-align: center;"><span class="math inline">\mathbb{E}N_{-1}</span></th>
+<th style="text-align: center;"><span class="math inline">\mathbb{E}N_{+1}</span></th>
+<th style="text-align: center;">ratio</th>
+<th style="text-align: center;">paired <span class="math inline">z</span></th>
+<th style="text-align: center;"><span class="math inline">\Pr(N_{-1}&gt;0)</span> vs <span class="math inline">\Pr(N_{+1}&gt;0)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">real</td>
+<td style="text-align: left;">8</td>
+<td style="text-align: right;">40000</td>
+<td style="text-align: center;">0.1</td>
+<td style="text-align: center;">0.090</td>
+<td style="text-align: center;">0.068</td>
+<td style="text-align: center;">1.33</td>
+<td style="text-align: center;">11.6</td>
+<td style="text-align: center;">0.090 vs 0.068</td>
+</tr>
+<tr>
+<td style="text-align: left;">real</td>
+<td style="text-align: left;">8</td>
+<td style="text-align: right;">40000</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">0.224</td>
+<td style="text-align: center;">0.180</td>
+<td style="text-align: center;">1.24</td>
+<td style="text-align: center;">14.9</td>
+<td style="text-align: center;">0.215 vs 0.175</td>
+</tr>
+<tr>
+<td style="text-align: left;">real</td>
+<td style="text-align: left;">8</td>
+<td style="text-align: right;">40000</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">0.489</td>
+<td style="text-align: center;">0.410</td>
+<td style="text-align: center;">1.19</td>
+<td style="text-align: center;">18.7</td>
+<td style="text-align: center;">0.424 vs 0.364</td>
+</tr>
+<tr>
+<td style="text-align: left;">real</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: right;">40000</td>
+<td style="text-align: center;">0.1</td>
+<td style="text-align: center;">0.110</td>
+<td style="text-align: center;">0.078</td>
+<td style="text-align: center;">1.40</td>
+<td style="text-align: center;">15.1</td>
+<td style="text-align: center;">0.109 vs 0.078</td>
+</tr>
+<tr>
+<td style="text-align: left;">real</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: right;">40000</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">0.271</td>
+<td style="text-align: center;">0.205</td>
+<td style="text-align: center;">1.32</td>
+<td style="text-align: center;">20.6</td>
+<td style="text-align: center;">0.256 vs 0.197</td>
+</tr>
+<tr>
+<td style="text-align: left;">real</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: right;">40000</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">0.576</td>
+<td style="text-align: center;">0.474</td>
+<td style="text-align: center;">1.21</td>
+<td style="text-align: center;">22.5</td>
+<td style="text-align: center;">0.483 vs 0.409</td>
+</tr>
+<tr>
+<td style="text-align: left;">real</td>
+<td style="text-align: left;">12</td>
+<td style="text-align: right;">20000</td>
+<td style="text-align: center;">0.1</td>
+<td style="text-align: center;">0.119</td>
+<td style="text-align: center;">0.089</td>
+<td style="text-align: center;">1.34</td>
+<td style="text-align: center;">9.7</td>
+<td style="text-align: center;">0.118 vs 0.088</td>
+</tr>
+<tr>
+<td style="text-align: left;">real</td>
+<td style="text-align: left;">12</td>
+<td style="text-align: right;">20000</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">0.304</td>
+<td style="text-align: center;">0.227</td>
+<td style="text-align: center;">1.34</td>
+<td style="text-align: center;">16.2</td>
+<td style="text-align: center;">0.284 vs 0.217</td>
+</tr>
+<tr>
+<td style="text-align: left;">real</td>
+<td style="text-align: left;">12</td>
+<td style="text-align: right;">20000</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">0.651</td>
+<td style="text-align: center;">0.531</td>
+<td style="text-align: center;">1.23</td>
+<td style="text-align: center;">17.7</td>
+<td style="text-align: center;">0.528 vs 0.446</td>
+</tr>
+<tr>
+<td style="text-align: left;">real</td>
+<td style="text-align: left;">14</td>
+<td style="text-align: right;">6000</td>
+<td style="text-align: center;">0.1</td>
+<td style="text-align: center;">0.143</td>
+<td style="text-align: center;">0.092</td>
+<td style="text-align: center;">1.55</td>
+<td style="text-align: center;">8.6</td>
+<td style="text-align: center;">0.141 vs 0.091</td>
+</tr>
+<tr>
+<td style="text-align: left;">real</td>
+<td style="text-align: left;">14</td>
+<td style="text-align: right;">6000</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">0.335</td>
+<td style="text-align: center;">0.239</td>
+<td style="text-align: center;">1.40</td>
+<td style="text-align: center;">10.8</td>
+<td style="text-align: center;">0.313 vs 0.229</td>
+</tr>
+<tr>
+<td style="text-align: left;">real</td>
+<td style="text-align: left;">14</td>
+<td style="text-align: right;">6000</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">0.719</td>
+<td style="text-align: center;">0.570</td>
+<td style="text-align: center;">1.26</td>
+<td style="text-align: center;">11.8</td>
+<td style="text-align: center;">0.567 vs 0.473</td>
+</tr>
+<tr>
+<td style="text-align: left;">real</td>
+<td style="text-align: left;">16</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: center;">0.1</td>
+<td style="text-align: center;">0.162</td>
+<td style="text-align: center;">0.091</td>
+<td style="text-align: center;">1.77</td>
+<td style="text-align: center;">6.5</td>
+<td style="text-align: center;">0.160 vs 0.089</td>
+</tr>
+<tr>
+<td style="text-align: left;">real</td>
+<td style="text-align: left;">16</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">0.382</td>
+<td style="text-align: center;">0.240</td>
+<td style="text-align: center;">1.59</td>
+<td style="text-align: center;">8.9</td>
+<td style="text-align: center;">0.346 vs 0.231</td>
+</tr>
+<tr>
+<td style="text-align: left;">real</td>
+<td style="text-align: left;">16</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">0.802</td>
+<td style="text-align: center;">0.611</td>
+<td style="text-align: center;">1.31</td>
+<td style="text-align: center;">8.5</td>
+<td style="text-align: center;">0.624 vs 0.497</td>
+</tr>
+<tr>
+<td style="text-align: left;">null (real)</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: right;">20000</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">0.458</td>
+<td style="text-align: center;">0.463</td>
+<td style="text-align: center;">0.99</td>
+<td style="text-align: center;">-0.8</td>
+<td style="text-align: center;">0.399 vs 0.401</td>
+</tr>
+<tr>
+<td style="text-align: left;">null (real)</td>
+<td style="text-align: left;">16</td>
+<td style="text-align: right;">20000</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">0.552</td>
+<td style="text-align: center;">0.561</td>
+<td style="text-align: center;">0.98</td>
+<td style="text-align: center;">-1.3</td>
+<td style="text-align: center;">0.457 vs 0.465</td>
+</tr>
+<tr>
+<td style="text-align: left;">complex</td>
+<td style="text-align: left;">8</td>
+<td style="text-align: right;">20000</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">0.087</td>
+<td style="text-align: center;">0.074</td>
+<td style="text-align: center;">1.17</td>
+<td style="text-align: center;">4.7</td>
+<td style="text-align: center;">0.087 vs 0.074</td>
+</tr>
+<tr>
+<td style="text-align: left;">complex</td>
+<td style="text-align: left;">8</td>
+<td style="text-align: right;">20000</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">0.326</td>
+<td style="text-align: center;">0.296</td>
+<td style="text-align: center;">1.10</td>
+<td style="text-align: center;">6.3</td>
+<td style="text-align: center;">0.318 vs 0.292</td>
+</tr>
+<tr>
+<td style="text-align: left;">complex</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: right;">20000</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">0.112</td>
+<td style="text-align: center;">0.091</td>
+<td style="text-align: center;">1.24</td>
+<td style="text-align: center;">7.1</td>
+<td style="text-align: center;">0.112 vs 0.090</td>
+</tr>
+<tr>
+<td style="text-align: left;">complex</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: right;">20000</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">0.399</td>
+<td style="text-align: center;">0.357</td>
+<td style="text-align: center;">1.12</td>
+<td style="text-align: center;">8.3</td>
+<td style="text-align: center;">0.382 vs 0.348</td>
+</tr>
+<tr>
+<td style="text-align: left;">complex</td>
+<td style="text-align: left;">12</td>
+<td style="text-align: right;">10000</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">0.126</td>
+<td style="text-align: center;">0.104</td>
+<td style="text-align: center;">1.22</td>
+<td style="text-align: center;">5.0</td>
+<td style="text-align: center;">0.126 vs 0.104</td>
+</tr>
+<tr>
+<td style="text-align: left;">complex</td>
+<td style="text-align: left;">12</td>
+<td style="text-align: right;">10000</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">0.451</td>
+<td style="text-align: center;">0.393</td>
+<td style="text-align: center;">1.15</td>
+<td style="text-align: center;">7.8</td>
+<td style="text-align: center;">0.425 vs 0.379</td>
+</tr>
+<tr>
+<td style="text-align: left;">complex</td>
+<td style="text-align: left;">14</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">0.141</td>
+<td style="text-align: center;">0.117</td>
+<td style="text-align: center;">1.20</td>
+<td style="text-align: center;">2.7</td>
+<td style="text-align: center;">0.140 vs 0.117</td>
+</tr>
+<tr>
+<td style="text-align: left;">complex</td>
+<td style="text-align: left;">14</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">0.492</td>
+<td style="text-align: center;">0.451</td>
+<td style="text-align: center;">1.09</td>
+<td style="text-align: center;">2.8</td>
+<td style="text-align: center;">0.458 vs 0.429</td>
+</tr>
+<tr>
+<td style="text-align: left;">complex</td>
+<td style="text-align: left;">16</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">0.153</td>
+<td style="text-align: center;">0.110</td>
+<td style="text-align: center;">1.39</td>
+<td style="text-align: center;">2.9</td>
+<td style="text-align: center;">0.152 vs 0.110</td>
+</tr>
+<tr>
+<td style="text-align: left;">complex</td>
+<td style="text-align: left;">16</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">0.560</td>
+<td style="text-align: center;">0.444</td>
+<td style="text-align: center;">1.26</td>
+<td style="text-align: center;">4.6</td>
+<td style="text-align: center;">0.511 vs 0.417</td>
+</tr>
+<tr>
+<td style="text-align: left;">null (complex)</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: right;">20000</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">0.343</td>
+<td style="text-align: center;">0.346</td>
+<td style="text-align: center;">0.99</td>
+<td style="text-align: center;">-0.5</td>
+<td style="text-align: center;">0.335 vs 0.337</td>
+</tr>
+<tr>
+<td style="text-align: left;">null (complex)</td>
+<td style="text-align: left;">16</td>
+<td style="text-align: right;">20000</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">0.448</td>
+<td style="text-align: center;">0.444</td>
+<td style="text-align: center;">1.01</td>
+<td style="text-align: center;">0.7</td>
+<td style="text-align: center;">0.428 vs 0.424</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="tab:profile">
+<table>
+<caption><strong>Table 3.</strong> The log-deficit profile <span class="math inline">D(x)</span> on the real axis, real Gaussian (standard errors <span class="math inline">\le0.04</span>). The local minimum at <span class="math inline">-1</span> (the determinant well) deepens with <span class="math inline">n</span>; <span class="math inline">D(0)=-\delta_{\operatorname{ham}}</span>, <span class="math inline">D</span> is lower on the left than on the right, and it decreases for <span class="math inline">|x|\ge2</span> on both sides. There is no local minimum at the negative integer <span class="math inline">-2</span>.</caption>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">x</span></th>
+<th style="text-align: center;"><span class="math inline">-3</span></th>
+<th style="text-align: center;"><span class="math inline">-2</span></th>
+<th style="text-align: center;"><span class="math inline">-1.5</span></th>
+<th style="text-align: center;"><span class="math inline">-1.25</span></th>
+<th style="text-align: center;"><span class="math inline">-1</span></th>
+<th style="text-align: center;"><span class="math inline">-0.75</span></th>
+<th style="text-align: center;"><span class="math inline">-0.5</span></th>
+<th style="text-align: center;"><span class="math inline">0</span></th>
+<th style="text-align: center;"><span class="math inline">0.5</span></th>
+<th style="text-align: center;"><span class="math inline">1</span></th>
+<th style="text-align: center;"><span class="math inline">2</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">n=8</span></td>
+<td style="text-align: center;">-1.96</td>
+<td style="text-align: center;">-1.66</td>
+<td style="text-align: center;">-1.57</td>
+<td style="text-align: center;">-1.56</td>
+<td style="text-align: center;">-1.58</td>
+<td style="text-align: center;">-1.54</td>
+<td style="text-align: center;">-1.47</td>
+<td style="text-align: center;">-1.36</td>
+<td style="text-align: center;">-1.36</td>
+<td style="text-align: center;">-1.38</td>
+<td style="text-align: center;">-1.55</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">n=12</span></td>
+<td style="text-align: center;">-2.12</td>
+<td style="text-align: center;">-1.75</td>
+<td style="text-align: center;">-1.70</td>
+<td style="text-align: center;">-1.73</td>
+<td style="text-align: center;">-1.78</td>
+<td style="text-align: center;">-1.69</td>
+<td style="text-align: center;">-1.53</td>
+<td style="text-align: center;">-1.34</td>
+<td style="text-align: center;">-1.41</td>
+<td style="text-align: center;">-1.47</td>
+<td style="text-align: center;">-1.60</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">n=16</span></td>
+<td style="text-align: center;">-2.07</td>
+<td style="text-align: center;">-1.74</td>
+<td style="text-align: center;">-1.73</td>
+<td style="text-align: center;">-1.78</td>
+<td style="text-align: center;">-1.91</td>
+<td style="text-align: center;">-1.76</td>
+<td style="text-align: center;">-1.54</td>
+<td style="text-align: center;">-1.32</td>
+<td style="text-align: center;">-1.40</td>
+<td style="text-align: center;">-1.44</td>
+<td style="text-align: center;">-1.55</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="tab:sign">
+<table>
+<caption><strong>Table 4.</strong> Uniform <span class="math inline">\pm1</span> matrices: zero counts near <span class="math inline">-1</span> vs. <span class="math inline">+1</span>, unconditionally and conditional on <span class="math inline">\det A\ne0</span>.</caption>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">n</span></th>
+<th style="text-align: right;"><span class="math inline">N</span></th>
+<th style="text-align: center;"><span class="math inline">\Pr(\det=0)</span></th>
+<th style="text-align: center;"><span class="math inline">r</span></th>
+<th style="text-align: center;">ratio (all)</th>
+<th style="text-align: center;"><span class="math inline">z</span> (all)</th>
+<th style="text-align: center;">ratio (<span class="math inline">\det\ne0</span>)</th>
+<th style="text-align: center;"><span class="math inline">z</span> (<span class="math inline">\det\ne0</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">20000</td>
+<td style="text-align: center;">0.223</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">2.00</td>
+<td style="text-align: center;">+37.2</td>
+<td style="text-align: center;">0.72</td>
+<td style="text-align: center;">-11.6</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">20000</td>
+<td style="text-align: center;">0.223</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">1.79</td>
+<td style="text-align: center;">+34.8</td>
+<td style="text-align: center;">0.81</td>
+<td style="text-align: center;">-8.9</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">20000</td>
+<td style="text-align: center;">0.223</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">1.36</td>
+<td style="text-align: center;">+28.0</td>
+<td style="text-align: center;">0.99</td>
+<td style="text-align: center;">-1.1</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">6000</td>
+<td style="text-align: center;">0.118</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">1.83</td>
+<td style="text-align: center;">+17.8</td>
+<td style="text-align: center;">1.21</td>
+<td style="text-align: center;">+4.8</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">6000</td>
+<td style="text-align: center;">0.118</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">1.65</td>
+<td style="text-align: center;">+16.9</td>
+<td style="text-align: center;">1.20</td>
+<td style="text-align: center;">+5.3</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">6000</td>
+<td style="text-align: center;">0.118</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">1.37</td>
+<td style="text-align: center;">+16.5</td>
+<td style="text-align: center;">1.21</td>
+<td style="text-align: center;">+8.9</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">1500</td>
+<td style="text-align: center;">0.039</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">1.46</td>
+<td style="text-align: center;">+5.5</td>
+<td style="text-align: center;">1.27</td>
+<td style="text-align: center;">+3.3</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">1500</td>
+<td style="text-align: center;">0.039</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">1.44</td>
+<td style="text-align: center;">+6.0</td>
+<td style="text-align: center;">1.30</td>
+<td style="text-align: center;">+4.1</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">1500</td>
+<td style="text-align: center;">0.039</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">1.32</td>
+<td style="text-align: center;">+7.5</td>
+<td style="text-align: center;">1.27</td>
+<td style="text-align: center;">+6.3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="findings." class="level5">
+<h5>Findings.</h5>
+<div class="enum">
+<div class="enum-item">
+<p><span class="item-label">(1)</span> <em>The asymmetry is large and robust.</em> For real Gaussian matrices there are <span class="math inline">19</span>–<span class="math inline">31\%</span> more zeros within <span class="math inline">0.5</span> of <span class="math inline">-1</span> than of <span class="math inline">+1</span>, and <span class="math inline">24</span>–<span class="math inline">77\%</span> more within <span class="math inline">0.1</span>–<span class="math inline">0.25</span>, at <span class="math inline">n=8,\dots,16</span>, with paired <span class="math inline">z</span> up to <span class="math inline">22.5</span>; the ratios increase with <span class="math inline">n</span>. For complex Gaussian matrices the ratios are <span class="math inline">1.09</span>–<span class="math inline">1.26</span> at <span class="math inline">r=0.5</span> and <span class="math inline">1.17</span>–<span class="math inline">1.39</span> at <span class="math inline">r=0.25</span>. The Gaussian null shows ratios <span class="math inline">0.98</span>–<span class="math inline">1.01</span> with <span class="math inline">|z|\le1.3</span>. About <span class="math inline">80\%</span> of the real-case zeros near <span class="math inline">\pm1</span> are real.</p>
+</div>
+<div class="enum-item">
+<p><span class="item-label">(2)</span> <em>The global excess grows.</em> <span class="math inline">\Delta(n)</span> rises monotonically within error from <span class="math inline">0.04</span> at <span class="math inline">n=4</span> to <span class="math inline">0.62</span> at <span class="math inline">n=24</span> (real) and from <span class="math inline">0.02</span> to <span class="math inline">0.27</span> (complex). It is pinned between <span class="math inline">0</span> and <span class="math inline">L_\beta(n)</span> by Theorem <a href="#thm:main">1.1</a>.</p>
+</div>
+<div class="enum-item">
+<p><span class="item-label">(3)</span> <em>The permanent and Hamiltonian deficits stay small.</em> <span class="math inline">\delta_{\operatorname{per}}</span> levels off near <span class="math inline">1.5</span> (real) and <span class="math inline">0.72</span> (complex), and <span class="math inline">\delta_{\operatorname{ham}}</span> is flat (between <span class="math inline">1.27</span> and <span class="math inline">1.36</span> real, <span class="math inline">0.61</span> and <span class="math inline">0.63</span> complex, for <span class="math inline">4\le n\le20</span>). The standard deviation of <span class="math inline">\log|\operatorname{per}A|</span> stays near <span class="math inline">1.4</span> (real) and <span class="math inline">0.9</span> (complex), while that of <span class="math inline">\log|\det A|</span> grows as <span class="math inline">\sqrt{\log n/(2\beta)}</span>.</p>
+</div>
+<div class="enum-item">
+<p><span class="item-label">(4)</span> <em>The local excess grows with <span class="math inline">n</span>.</em> The Jensen excess <span class="math inline">J(-1,0.5)-J(1,0.5)</span> increases from <span class="math inline">0.09</span> (<span class="math inline">n=8</span>) to <span class="math inline">0.27</span> (<span class="math inline">n=16</span>) in the real case, consistent with Proposition <a href="#prop:jensen">4.2</a> (the identity holds to discretisation error <span class="math inline">\le0.04</span>).</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec:complexity" class="level2">
+<h2><span class="secnum">7</span> What this says about the determinant and the permanent</h2>
+<section id="where-the-line-is-hard" class="level3">
+<h3><span class="secnum">7.1</span> Where the line is hard</h3>
+<div id="prop:vnp" class="proposition theorem-like">
+<p><strong>Proposition 7.1</strong>.  <em>Each family <span class="math inline">(\operatorname{per}_s)_n</span> lies in VNP. Let <span class="math inline">s_1,s_2,\dots</span> be distinct nonzero constants and suppose that for some polynomial <span class="math inline">q</span>, for every <span class="math inline">n</span> and every <span class="math inline">i\le n</span>, the polynomial <span class="math inline">A\mapsto\operatorname{per}_{s_i}(A)</span> on <span class="math inline">n\times n</span> matrices has an arithmetic circuit of size at most <span class="math inline">q(n)</span>. Then every coefficient <span class="math inline">c_k</span>, in particular <span class="math inline">c_1=\operatorname{ham}</span>, has circuits of size <span class="math inline">O(n\,q(n)+n^2)</span>, and hence VP <span class="math inline">=</span> VNP. The same conclusion holds if the bivariate family <span class="math inline">(s,A)\mapsto F_A(s)</span> has polynomial-size circuits.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> <span class="math inline">(F_A(s_i))_{i\le n}=V\,(c_k(A))_{k\le n}</span> with the invertible matrix <span class="math inline">V=(s_i^k)_{i,k\le n}</span>; the entries of <span class="math inline">V^{-1}</span> are constants, so each <span class="math inline">c_k</span> is a linear combination of <span class="math inline">n</span> circuits. For the bivariate statement, evaluate at <span class="math inline">s=1,\dots,n</span>. <span class="math inline">c_1=\operatorname{ham}</span> is VNP-complete <span class="cite">[<a href="#ref-Bur00">5</a>]</span>. Membership in VNP: by Valiant’s criterion <span class="cite">[<a href="#ref-Bur00">5</a>, Prop. 2.20]</span> it suffices that the coefficient function <span class="math inline">e\mapsto\mathrm{coef}_e(\operatorname{per}_s)</span> on exponent vectors <span class="math inline">e\in\{0,1\}^{n\times n}</span> is computable in #P/poly, and here it equals <span class="math inline">s^{\operatorname{cyc}\sigma}</span> if <span class="math inline">e</span> is the matrix of a permutation <span class="math inline">\sigma</span> and <span class="math inline">0</span> otherwise, which is computable in polynomial time for constant <span class="math inline">s</span> (for <span class="math inline">s\in\mathbb Q</span>; over <span class="math inline">\mathbb{C}</span> use the generalisation to constants in <span class="cite">[<a href="#ref-Bur00">5</a>]</span>). ◻</p>
+</div>
+<p>So <span class="math inline">s=-1</span> is the only nonzero point where <span class="math inline">\operatorname{per}_s</span> is known to be easy (the point <span class="math inline">s=0</span> is trivial, <span class="math inline">F_A(0)=0</span>), and <span class="math inline">n</span> nonzero points jointly carry the full VNP-complete information; and Crane’s conjecture <span class="cite">[<a href="#ref-Cra13">7</a>]</span> predicts that every individual <span class="math inline">s</span> outside the negative integers is #P-hard. Theorem <a href="#thm:main">1.1</a> adds a statistical fact: for random inputs the zeros of the interpolating polynomial gather at that isolated point.</p>
+</section>
+<section id="the-footprint-of-elimination" class="level3">
+<h3><span class="secnum">7.2</span> The footprint of elimination</h3>
+<p>The proof of Theorem <a href="#thm:main">1.1</a> locates the asymmetry precisely. The determinant’s log-deficit <span class="math inline">L_\beta(n)</span> is a sum over pivots, <span class="math inline">\sum_k(\frac12\log\mathbb{E}r_{kk}^2-\mathbb{E}\log r_{kk})</span>, each of size about <span class="math inline">\frac1{2\beta k}</span>, because elimination factorises <span class="math inline">|\det A|</span> into independent pieces. That multiplicative structure is the same structure that makes the determinant computable. The permanent has no such factorisation, and by Theorem <a href="#thm:KL">3.4</a> it is at least as anticoncentrated as the determinant. Theorem <a href="#thm:main">1.1</a> says that the gap between the two deficits is exactly the excess potential of zeros at <span class="math inline">s=-1</span>. In this sense the zeros see the algorithm.</p>
+<p>Barvinok’s method needs a zero-free neighbourhood of a path from an easy point to the target. Our results do not contradict it, but they show that along the <span class="math inline">\alpha</span>-line the natural starting point is the most crowded place to start: the easy point is a zero attractor, and its easiness is algebraic (elimination) rather than analytic (absence of zeros nearby). A Barvinok-type interpolation that starts at the determinant point and moves along <span class="math inline">s</span> meets the densest zeros first. Even the first-order Taylor data at <span class="math inline">s=-1</span> are not obviously easy:</p>
+<div id="prop:deriv" class="proposition theorem-like">
+<p><strong>Proposition 7.2</strong>.  <em><span class="math inline">F_A&#39;(-1)=\sum_{S\subsetneq[n]}(-1)^{|S|}\det(A_S)\,\operatorname{ham}(A_{[n]\setminus S})</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Take <span class="math inline">\alpha=-1</span> in Proposition <a href="#prop:add">2.2</a>, use <span class="math inline">\operatorname{per}_{-1}(A_S)=(-1)^{|S|}\det A_S</span> and <span class="math inline">\operatorname{per}_\beta(B)=\beta\operatorname{ham}(B)+O(\beta^2)</span> for nonempty <span class="math inline">B</span>, and differentiate at <span class="math inline">\beta=0</span>. ◻</p>
+</div>
+<p>The term <span class="math inline">S=\emptyset</span> is <span class="math inline">\operatorname{ham}(A)</span> itself, and in fact no cancellation rescues the derivative: first-order information at the determinant point is as hard as the permanent.</p>
+<div id="thm:planted" class="theorem theorem-like">
+<p><strong>Theorem 7.3</strong> (Planted permanent).  <em>For an <span class="math inline">m\times m</span> matrix <span class="math inline">B</span> let <span class="math inline">A_B=\left(\begin{smallmatrix}0&amp;B\\ J_m&amp;0\end{smallmatrix}\right)</span>, with <span class="math inline">J_m</span> the all-ones matrix. Then <span class="math display">F_{A_B}(s)\;=\;\operatorname{per}(B)\,\prod_{j=0}^{m-1}(s+j).</span> Consequently, for <span class="math inline">m\ge2</span>: (i) <span class="math inline">F&#39;_{A_B}(-1)=-(m-2)!\,\operatorname{per}B</span>, so the family <span class="math inline">A\mapsto F_A&#39;(-1)</span> is VNP-complete under projections and its evaluation on <span class="math inline">0/1</span> matrices is #P-hard; (ii) for every fixed <span class="math inline">s_0\notin\{0,-1,-2,\dots\}</span>, <span class="math inline">\operatorname{per}_{s_0}(A_B)=(s_0)^{(m)}\operatorname{per}B</span> with <span class="math inline">(s_0)^{(m)}\neq0</span>, so <span class="math inline">\operatorname{per}_{s_0}</span> is VNP-complete and #P-hard on <span class="math inline">0/1</span> matrices; (iii) the hard instances <span class="math inline">A_B</span> have zeros at <span class="math inline">s=0,-1,\dots,-(m-1)</span> whatever <span class="math inline">B</span> is.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> A cycle cover <span class="math inline">\sigma</span> of <span class="math inline">A_B</span> consists of a permutation <span class="math inline">\rho</span> sending the first block to the second (weight <span class="math inline">\operatorname{wt}_B(\rho)</span>) and a permutation <span class="math inline">\tau</span> sending the second block back (weight <span class="math inline">1</span>). The cycles of <span class="math inline">\sigma</span> correspond bijectively to the cycles of <span class="math inline">\tau\circ\rho\in S_m</span>. For fixed <span class="math inline">\rho</span>, <span class="math inline">\tau\circ\rho</span> runs over <span class="math inline">S_m</span> as <span class="math inline">\tau</span> does, so <span class="math inline">F_{A_B}(s)=\operatorname{per}(B)\sum_{\pi\in S_m}s^{\operatorname{cyc}\pi}=\operatorname{per}(B)\,s(s+1)\cdots(s+m-1)</span>. Differentiating at <span class="math inline">s=-1</span> leaves <span class="math inline">\prod_{j\neq1}(j-1)=-(m-2)!</span>. The map <span class="math inline">B\mapsto A_B</span> is a projection (entries of <span class="math inline">B</span> and constants), and <span class="math inline">\operatorname{per}</span> is VNP-complete <span class="cite">[<a href="#ref-Bur00">5</a>]</span> and #P-hard on <span class="math inline">0/1</span> matrices <span class="cite">[<a href="#ref-Val79">27</a>]</span>. ◻</p>
+</div>
+<p>Part (ii) is not new in substance: on the line <span class="math inline">x=0</span> the cover polynomial of Chung and Graham is <span class="math inline">\operatorname{per}_y</span> of the adjacency matrix, and Bläser, Dell and Fouz proved that evaluating the cover polynomial is #P-hard at all but three points of the plane <span class="cite">[<a href="#ref-BDF12">4</a>]</span>. Theorem <a href="#thm:planted">7.3</a> gives a one-line proof of the part off the non-positive integers, and part (i), the hardness of the derivative at the easy point, is the statement we need here. (<code>checks.py</code>, items 6 and 9, verify Proposition <a href="#prop:deriv">7.2</a> and Theorem <a href="#thm:planted">7.3</a>.)</p>
+<p>Theorem <a href="#thm:planted">7.3</a> and Theorem <a href="#thm:main">1.1</a> fit together. The determinant point is algebraically isolated: the value there is easy, but the slope there already contains the permanent. And the reduction works by planting zeros exactly at the easy points <span class="math inline">0,-1,\dots,-(m-1)</span>. In the worst case, hardness next to <span class="math inline">s=-1</span> is witnessed by a zero at <span class="math inline">s=-1</span>; on random inputs, Theorem <a href="#thm:main">1.1</a> shows that zeros are drawn towards <span class="math inline">s=-1</span>.</p>
+<div id="rem:dimer" class="remark theorem-like">
+<p><strong>Remark 7.4</strong> (Double dimers).  If <span class="math inline">A=\left(\begin{smallmatrix}0&amp;B\\B^{\mathsf T}&amp;0\end{smallmatrix}\right)</span> is the adjacency matrix of a bipartite graph, a cycle cover is an ordered pair of perfect matchings of <span class="math inline">B</span> and its cycles are the loops (and doubled edges) of their superposition. So <span class="math inline">F_A(s)</span> is a double-dimer partition function with loop weight <span class="math inline">2s</span> (doubled edges weight <span class="math inline">s</span>), <span class="math inline">F_A(1)=\operatorname{per}(B)^2</span> and <span class="math inline">F_A(-1)=\pm\det(B)^2</span>. For planar <span class="math inline">B</span> both endpoints are Kasteleyn-computable, whereas <span class="math inline">s\to0</span> counts Hamiltonian cycles, NP-hard already for planar cubic bipartite graphs <span class="cite">[<a href="#ref-ANS80">2</a>]</span>. On such inputs the hard points lie strictly between two easy free-fermion points; for Gaussian inputs the permanent end is hard on average <span class="cite">[<a href="#ref-AA13">1</a>]</span>. Among nonzero <span class="math inline">s</span>, only <span class="math inline">s=-1</span> is known to be easy for all inputs, and it is the point where Theorem <a href="#thm:main">1.1</a> shows excess crowding.</p>
+</div>
+</section>
+<section id="open-problems" class="level3">
+<h3><span class="secnum">7.3</span> Open problems</h3>
+<div id="conj:growth" class="conjecture theorem-like">
+<p><strong>Conjecture 7.5</strong>.  <em>For real and complex Ginibre matrices, <span class="math inline">\Delta(n)=U(-1)-U(+1)\to\infty</span>. Equivalently, <span class="math inline">L_\beta(n)-\delta_{\operatorname{per}}(n)\to\infty</span>.</em></p>
+</div>
+<div class="question theorem-like">
+<p><strong>Question 7.6</strong>.  Is <span class="math inline">\delta_{\operatorname{per}}(n)</span> bounded (strong log-anticoncentration of the Gaussian permanent)? If so, <span class="math inline">\Delta(n)=\frac1{2\beta}\log n+O(1)</span>. Is <span class="math inline">\delta_{\operatorname{ham}}(n)</span> bounded, as Table <a href="#tab:deficit">1</a> suggests?</p>
+</div>
+<div class="question theorem-like">
+<p><strong>Question 7.7</strong>.  Prove the local excess unconditionally: is <span class="math inline">\liminf_n\,(J(-1,r)-J(1,r))&gt;0</span>, or even <span class="math inline">\to\infty</span>, for fixed <span class="math inline">r\in(0,1)</span>? By Corollary <a href="#cor:local">4.3</a> it suffices to show that <span class="math inline">\log|G_A|-\frac12\log K</span> has circle averages around <span class="math inline">-1</span> that are tight from below, a log-anticoncentration statement for <span class="math inline">\operatorname{per}_s</span> with <span class="math inline">s</span> near <span class="math inline">-1</span>.</p>
+</div>
+<div class="question theorem-like">
+<p><strong>Question 7.8</strong>.  Is the well unique? Is <span class="math inline">D(s)&gt;D(-1)+c</span> for all <span class="math inline">s</span> in a neighbourhood of <span class="math inline">-1</span>, and does <span class="math inline">D</span> have any other local minimum on the real axis as <span class="math inline">n\to\infty</span>? Table <a href="#tab:profile">3</a> shows none at <span class="math inline">s=-2</span>.</p>
+</div>
+<p><span id="acknowledgements." class="run-in"><strong>Acknowledgements.</strong></span> The asymmetry was found in an exploratory computation and first checked by an independent referee computation; the mechanism via the log-deficit and the connection to <span class="cite">[<a href="#ref-KL26b">17</a>]</span> came out of that check.</p>
+</section>
+</section>
+<section id="references" class="level2 unnumbered">
+<h2 class="unnumbered">References</h2>
+<div class="references">
+<ol>
+<li><p><span id="ref-AA13"></span> S. Aaronson and A. Arkhipov. The computational complexity of linear optics. <em>Theory of Computing</em> 9 (2013), 143–252.</p></li>
+<li><p><span id="ref-ANS80"></span> T. Akiyama, T. Nishizeki and N. Saito. NP-completeness of the Hamiltonian cycle problem for bipartite graphs. <em>J. Inform. Process.</em> 3 (1980), 73–76.</p></li>
+<li><p><span id="ref-Bar16"></span> A. Barvinok. <em>Combinatorics and Complexity of Partition Functions</em>. Algorithms and Combinatorics 30, Springer, 2016.</p></li>
+<li><p><span id="ref-BDF12"></span> M. Bl<span>ä</span>ser, H. Dell and M. Fouz. Complexity and approximability of the cover polynomial. <em>Comput. Complexity</em> 21 (2012), 359–419.</p></li>
+<li><p><span id="ref-Bur00"></span> P. B<span>ü</span>rgisser. <em>Completeness and Reduction in Algebraic Complexity Theory</em>. Springer, 2000.</p></li>
+<li><p><span id="ref-CW01"></span> A. Carbery and J. Wright. Distributional and <span class="math inline">L^q</span> norm inequalities for polynomials over convex bodies in <span class="math inline">\mathbb{R}^n</span>. <em>Math. Res. Lett.</em> 8 (2001), 233–248.</p></li>
+<li><p><span id="ref-Cra13"></span> H. Crane. Some algebraic identities for the <span class="math inline">\alpha</span>-permanent. <em>Linear Algebra Appl.</em> 439 (2013), 3445–3459. arXiv:1304.1772.</p></li>
+<li><p><span id="ref-EK95"></span> A. Edelman and E. Kostlan. How many zeros of a random polynomial are real? <em>Bull. Amer. Math. Soc.</em> 32 (1995), 1–37.</p></li>
+<li><p><span id="ref-EM18"></span> L. Eldar and S. Mehraban. Approximating the permanent of a random matrix with vanishing mean. <em>FOCS</em> 2018, 23–34.</p></li>
+<li><p><span id="ref-Fre10"></span> P. E. Frenkel. Remarks on the <span class="math inline">\alpha</span>-permanent. <em>Math. Res. Lett.</em> 17 (2010), 795–802. arXiv:0912.1018.</p></li>
+<li><p><span id="ref-Gir79"></span> V. L. Girko. The central limit theorem for random determinants. <em>Theory Probab. Appl.</em> 24 (1979), 729–740.</p></li>
+<li><p><span id="ref-Goo63"></span> N. R. Goodman. The distribution of the determinant of a complex Wishart distributed matrix. <em>Ann. Math. Statist.</em> 34 (1963), 178–180.</p></li>
+<li><p><span id="ref-Nez21"></span> S. Nezami. Permanent of random matrices from representation theory: moments, numerics, concentration, and comments on hardness of boson-sampling. arXiv:2104.06423, 2021.</p></li>
+<li><p><span id="ref-Riv26"></span> I. Rivin. Permanents of matrix ensembles: computation, distribution, and geometry. arXiv:2602.10141, 2026.</p></li>
+<li><p><span id="ref-HKPV09"></span> J. B. Hough, M. Krishnapur, Y. Peres and B. Vir<span>á</span>g. <em>Zeros of Gaussian Analytic Functions and Determinantal Point Processes</em>. AMS, 2009.</p></li>
+<li><p><span id="ref-KL26a"></span> F. Koehler and P. K. Leung. Approximating the permanent of a random matrix with polynomially small mean: zeros and universality. arXiv:2604.01367, 2026.</p></li>
+<li><p><span id="ref-KL26b"></span> F. Koehler and P. K. Leung. Anticoncentration of the permanent in Ginibre ensembles. arXiv:2607.20329, 2026.</p></li>
+<li><p><span id="ref-KL26c"></span> F. Koehler and P. K. Leung. Wigner matrices and the <span class="math inline">\alpha</span>-determinant. arXiv:2611.30883, 2026.</p></li>
+<li><p><span id="ref-KM09"></span> S. C. Kou and P. McCullagh. Approximating the <span class="math inline">\alpha</span>-permanent. <em>Biometrika</em> 96 (2009), 635–644.</p></li>
+<li><p><span id="ref-KS84"></span> A. R. Kr<span>ä</span>uter and N. Seifter. Some properties of the permanent of <span class="math inline">(1,-1)</span>-matrices. <em>Linear Multilinear Algebra</em> 15 (1984), 207–223.</p></li>
+<li><p><span id="ref-MM06"></span> P. McCullagh and J. M<span>ø</span>ller. The permanental process. <em>Adv. Appl. Probab.</em> 38 (2006), 873–888.</p></li>
+<li><p><span id="ref-Mui82"></span> R. J. Muirhead. <em>Aspects of Multivariate Statistical Theory</em>. Wiley, 1982.</p></li>
+<li><p><span id="ref-NV14"></span> H. H. Nguyen and V. Vu. Random matrices: law of the determinant. <em>Ann. Probab.</em> 42 (2014), 146–167.</p></li>
+<li><p><span id="ref-ST03"></span> T. Shirai and Y. Takahashi. Random point fields associated with certain Fredholm determinants I: fermion, Poisson and boson point processes. <em>J. Funct. Anal.</em> 205 (2003), 414–463.</p></li>
+<li><p><span id="ref-Tik20"></span> K. Tikhomirov. Singularity of random Bernoulli matrices. <em>Ann. of Math.</em> 191 (2020), 593–634.</p></li>
+<li><p><span id="ref-TV09"></span> T. Tao and V. Vu. On the permanent of random Bernoulli matrices. <em>Adv. Math.</em> 220 (2009), 657–669.</p></li>
+<li><p><span id="ref-Val79"></span> L. G. Valiant. The complexity of computing the permanent. <em>Theoret. Comput. Sci.</em> 8 (1979), 189–201.</p></li>
+<li><p><span id="ref-VJ88"></span> D. Vere-Jones. A generalization of permanents and determinants. <em>Linear Algebra Appl.</em> 111 (1988), 119–124.</p></li>
+<li><p><span id="ref-VJ97"></span> D. Vere-Jones. Alpha-permanents and their applications to multivariate gamma, negative binomial and ordinary binomial distributions. <em>New Zealand J. Math.</em> 26 (1997), 125–149.</p></li>
+</ol>
+</div>
+</section>

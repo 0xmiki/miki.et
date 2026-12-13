@@ -1,0 +1,340 @@
+<section id="introduction" class="level2">
+<h2><span class="secnum">1</span> Introduction</h2>
+<p>Levenshtein’s <em>sequence reconstruction problem</em> <span class="cite">[<a href="#ref-Lev01a">4</a>, <a href="#ref-Lev01b">5</a>]</span> asks how many distinct noisy copies of an unknown word are needed to recover it exactly. A word <span class="math inline">x\in\{0,1\}^n</span> is sent through several channels, each of which deletes <span class="math inline">t</span> symbols, and the receiver sees distinct outputs. If <span class="math inline">x</span> is known to lie in a code with minimum Levenshtein distance <span class="math inline">d</span>, then exactly <span class="math inline">N(n,d,t)+1</span> distinct outputs are needed in the worst case, where <span class="math inline">N(n,d,t)</span> is the largest possible number of outputs that two codewords can share. Writing <span class="math inline">u\sqsubseteq w</span> when <span class="math inline">u</span> is a subsequence of <span class="math inline">w</span>, and <span class="math display">\mathcal{D}_t(x)=\{z\in\{0,1\}^{n-t}: z\sqsubseteq x\},</span> the <em>Levenshtein distance</em> used in this line of work is <span class="math inline">d_L(x,y)=\min\{s\ge0:\mathcal{D}_s(x)\cap\mathcal{D}_s(y)\ne\emptyset\}</span> (this is <span class="math inline">n</span> minus the length of a longest common subsequence), and <span class="math display">N(n,d,t)=\max\{|\mathcal{D}_t(x)\cap\mathcal{D}_t(y)|:\ x,y\in\{0,1\}^n,\ d_L(x,y)\ge d\}.</span> Levenshtein determined <span class="math inline">N(n,1,t)</span> <span class="cite">[<a href="#ref-Lev01a">4</a>, <a href="#ref-Lev01b">5</a>]</span>; Gabrys and Yaakobi determined <span class="math inline">N(n,2,t)</span> <span class="cite">[<a href="#ref-GY18">2</a>]</span>; and Pham, Goyal and Kiah gave the complete asymptotic solution <span class="math display">N(n,d,t)=\binom{2d}{d}\frac{n^{t-d}}{(t-d)!}-O\big(n^{t-d-1}\big)</span> for fixed <span class="math inline">d\le t</span> <span class="cite">[<a href="#ref-PGK">6</a>]</span>, and asked for the exact value of <span class="math inline">N(n,3,4)</span>. Throughout, <span class="math inline">D(n,t)</span> denotes the largest size of a <span class="math inline">t</span>-deletion ball, attained by alternating words <span class="cite">[<a href="#ref-Cal67">1</a>, <a href="#ref-Hir99">3</a>, <a href="#ref-Lev01b">5</a>]</span>: <span class="math display">D(n,t)=\sum_{i=0}^{t}\binom{n-t}{i}\qquad(0\le t\le n),</span> with <span class="math inline">D(n,t)=0</span> if <span class="math inline">t&lt;0</span>, <span class="math inline">n&lt;0</span> or <span class="math inline">t&gt;n</span>, as in <span class="cite">[<a href="#ref-WFLF">7</a>]</span>.</p>
+<p><span id="the-conjecture." class="run-in"><strong>The conjecture.</strong></span> Wang, Fang, Li and Fu <span class="cite">[<a href="#ref-WFLF">7</a>]</span> set <span id="eq:M"><span class="math display">\begin{gathered}
+M(n,t)=6D(n-6,t-3)+4D(n-8,t-3)+6D(n-9,t-3)\\+4D(n-11,t-3)+2D(n-13,t-5)+D(n-13,t-6),
+\end{gathered}\tag{1}</span></span> and proved (their Theorem 6) that <span class="math inline">N(n,3,t)\ge M(n,t)</span> for <span class="math inline">t\ge4</span> and <span class="math inline">n\ge\max\{13,t+8\}</span>. For <span class="math inline">t=4</span> they proved equality, <span class="math inline">N(n,3,4)=M(n,4)=20n-166</span> for <span class="math inline">n\ge13</span>, which settles the question of <span class="cite">[<a href="#ref-PGK">6</a>]</span>. They close the paper with the following conjecture.</p>
+<div id="conj:WFLF" class="conjecture theorem-like">
+<p><strong>Conjecture 1.1</strong> (<span><span class="cite">[<a href="#ref-WFLF">7</a>, Conjecture 1]</span></span>).  <em>For any <span class="math inline">t\ge5</span> and <span class="math inline">n\ge t+8</span>, we have <span class="math display">N(n,3,t)=M(n,t).</span></em></p>
+</div>
+<p>We quote the statement from the second arXiv version (15 April 2026). The first version (10 January 2026) stated Theorem 6 and the conjecture for <span class="math inline">n\ge13</span>. Read with that range, the conjecture fails for a trivial reason when <span class="math inline">n-t\le7</span>: there the convention <span class="math inline">D=0</span> for <span class="math inline">t&gt;n</span> removes terms of <a href="#eq:M">(1)</a>, and <span class="math inline">M(n,t)</span> falls below easy constructions. For example, exhaustive search gives <span class="math inline">N(13,3,6)=122&gt;119=M(13,6)</span>, and <span class="math inline">N(13,3,7)=64&gt;62</span>, <span class="math inline">N(14,3,7)=128&gt;125</span>, <span class="math inline">N(15,3,8)=128&gt;125</span>, the last three being the trivial maximum <span class="math inline">2^{n-t}</span> (file <code>exh_small_k.log</code>). The range <span class="math inline">n\ge t+8</span> of the second version excludes these cases, and all our counterexamples lie in it.</p>
+<p><span id="results." class="run-in"><strong>Results.</strong></span> The lower bound of <span class="cite">[<a href="#ref-WFLF">7</a>]</span> comes from an explicit pair whose deletion balls share exactly <span class="math inline">M(n,t)</span> words. We use a different pair. Let <span class="math inline">x_n</span> be the binary word that starts with <span class="math inline">0</span> and has run lengths <span class="math inline">(1^{\,n-5},2,2,1)</span>, and let <span class="math inline">y_n</span> be the word that starts with <span class="math inline">1</span> and has run lengths <span class="math inline">(1,2,2,1^{\,n-5})</span>. So <span class="math inline">x_n</span> is alternating except for two doubled symbols near its right end, and <span class="math inline">y_n</span> is its mirror image: <span class="math inline">y_n</span> is the reversal of <span class="math inline">x_n</span> when <span class="math inline">n</span> is even and the reversed complement of <span class="math inline">x_n</span> when <span class="math inline">n</span> is odd. For example, <span class="math display">x_{13}=0101010100110,\ \ y_{13}=1001101010101;\quad x_{14}=01010101011001,\ \ y_{14}=10011010101010.</span></p>
+<div class="thmA theorem-like">
+<p><strong>Theorem A</strong> (exact values; Section <a href="#sec:exh">4</a>).  <span class="math inline">N(13,3,5)=155&gt;154=M(13,5)</span>, <span class="math inline">N(14,3,5)=230&gt;228</span> and <span class="math inline">N(14,3,6)=221&gt;219</span>. In fact <span class="math inline">N(n,3,t)&gt;M(n,t)</span> for every <span class="math inline">(n,t)</span> with <span class="math inline">13\le n\le18</span> and <span class="math inline">5\le t\le n-8</span>, except <span class="math inline">(15,7)</span>, <span class="math inline">(16,8)</span>, <span class="math inline">(17,8)</span>, <span class="math inline">(17,9)</span>, <span class="math inline">(18,9)</span> and <span class="math inline">(18,10)</span>, where <span class="math inline">N=M</span>. In every case <span class="math inline">N(n,3,t)=|\mathcal{D}_t(x_n)\cap\mathcal{D}_t(y_n)|</span>.</p>
+</div>
+<div class="thmB theorem-like">
+<p><strong>Theorem B</strong> (the family; Theorem <a href="#thm:main">3.3</a>).  For all integers <span class="math inline">n,t</span> with <span class="math inline">t\ge0</span> and <span class="math inline">n\ge t+9</span>, <span class="math display">|\mathcal{D}_t(x_n)\cap\mathcal{D}_t(y_n)| = M(n,t)+\Delta(n,t),</span> <span class="math display">\Delta(n,t)=2\binom{n-t-9}{t-5}+3\binom{n-t-9}{t-6}+2\binom{n-t-9}{t-7},</span> and <span class="math inline">d_L(x_n,y_n)=3</span> for all <span class="math inline">n\ge11</span>.</p>
+</div>
+<div class="thmC theorem-like">
+<p><strong>Theorem C</strong> (Corollary <a href="#cor:main">3.4</a>).  For every <span class="math inline">t\ge5</span> and every <span class="math inline">n\ge\max\{2t+2,\,t+9\}</span>, <span class="math inline">N(n,3,t)\ge M(n,t)+\Delta(n,t)&gt;M(n,t)</span>. So Conjecture <a href="#conj:WFLF">1.1</a> fails for every <span class="math inline">t\ge5</span> in the range <span class="math inline">n\ge t+8</span>, at all sufficiently large <span class="math inline">n</span>. For fixed <span class="math inline">t\ge5</span> the excess is <span class="math inline">\Delta(n,t)=\frac{2}{(t-5)!}n^{t-5}+O(n^{t-6})</span>; it equals <span class="math inline">2</span> for <span class="math inline">t=5</span> and <span class="math inline">2n-27</span> for <span class="math inline">t=6</span>.</p>
+</div>
+<p>Since <span class="math inline">M(n,t)=\frac{20}{(t-3)!}n^{t-3}+O(n^{t-4})</span>, the excess is smaller than the leading term by a factor of order <span class="math inline">n^2</span>, consistent with <span class="cite">[<a href="#ref-PGK">6</a>]</span>. Theorem A shows our family is optimal at every point we could search, which suggests the following correction.</p>
+<div id="conj:new" class="conjecture theorem-like">
+<p><strong>Conjecture 1.2</strong>.  <em>For all <span class="math inline">t\ge4</span> and <span class="math inline">n\ge t+9</span>, <span class="math inline">N(n,3,t)=M(n,t)+\Delta(n,t)</span>.</em></p>
+</div>
+<p>For <span class="math inline">t=4</span> this is the theorem of <span class="cite">[<a href="#ref-WFLF">7</a>]</span>, because <span class="math inline">\Delta(n,4)=0</span>. Note that <span class="math inline">\Delta(n,t)=0</span> when <span class="math inline">t\ge7</span> and <span class="math inline">t+9\le n\le 2t+1</span>, so in that window Conjecture <a href="#conj:new">1.2</a> agrees with Conjecture <a href="#conj:WFLF">1.1</a>.</p>
+<p><span id="organisation." class="run-in"><strong>Organisation.</strong></span> Section <a href="#sec:pre">2</a> collects two facts about subsequences. Section <a href="#sec:proof">3</a> proves Theorem B. Section <a href="#sec:exh">4</a> describes the exhaustive search. The verification code is in the <code>code/</code> directory accompanying this paper.</p>
+</section>
+<section id="sec:pre" class="level2">
+<h2><span class="secnum">2</span> Preliminaries</h2>
+<p>Words are over <span class="math inline">\{0,1\}</span>; <span class="math inline">\bar a=1-a</span>; <span class="math inline">|w|</span> is the length of <span class="math inline">w</span>; <span class="math inline">w_i</span> is its <span class="math inline">i</span>-th symbol; <span class="math inline">\rho(w)</span> is the number of runs of <span class="math inline">w</span> (maximal blocks of equal symbols), with <span class="math inline">\rho(\varepsilon)=0</span>. For a statement <span class="math inline">P</span>, <span class="math inline">[\,P\,]</span> is <span class="math inline">1</span> if <span class="math inline">P</span> holds and <span class="math inline">0</span> otherwise. A word is <em>alternating</em> if all its runs have length <span class="math inline">1</span>.</p>
+<div id="lem:split" class="lemma theorem-like">
+<p><strong>Lemma 2.1</strong> (greedy splitting).  <em>Let <span class="math inline">u,v,z</span> be words and let <span class="math inline">i</span> be the largest index such that the prefix <span class="math inline">z_1\cdots z_i</span> is a subsequence of <span class="math inline">u</span>. Then <span class="math inline">z\sqsubseteq uv</span> if and only if <span class="math inline">z_{i+1}\cdots z_{|z|}\sqsubseteq v</span>. The same holds with the roles of prefixes and suffixes exchanged.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> If <span class="math inline">z_{i+1}\cdots\sqsubseteq v</span> then <span class="math inline">z\sqsubseteq uv</span>. Conversely, fix an embedding of <span class="math inline">z</span> into <span class="math inline">uv</span> and let <span class="math inline">i&#39;</span> be the number of symbols of <span class="math inline">z</span> that it places in <span class="math inline">u</span>. Then <span class="math inline">z_1\cdots z_{i&#39;}\sqsubseteq u</span>, so <span class="math inline">i&#39;\le i</span>, and <span class="math inline">z_{i&#39;+1}\cdots\sqsubseteq v</span>; the shorter suffix <span class="math inline">z_{i+1}\cdots</span> is then also a subsequence of <span class="math inline">v</span>. The second statement follows by reversing all words. ◻</p>
+</div>
+<div id="lem:alt" class="lemma theorem-like">
+<p><strong>Lemma 2.2</strong> (alternating words).  <em>Let <span class="math inline">A</span> be an alternating word of length <span class="math inline">m</span> with first symbol <span class="math inline">c</span>, and let <span class="math inline">z</span> be a nonempty word. Then <span class="math inline">z\sqsubseteq A</span> if and only if <span class="math display">2|z|-\rho(z)+[\,z_1\ne c\,]\le m .</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Embed <span class="math inline">z</span> greedily, each symbol at the first available position. The first symbol uses <span class="math inline">1+[\,z_1\ne c\,]</span> positions of <span class="math inline">A</span>. Every later symbol that differs from its predecessor uses one more position, and every later symbol equal to its predecessor uses two. There are <span class="math inline">\rho(z)-1</span> changes, so the greedy embedding ends at position <span class="math inline">2|z|-\rho(z)+[\,z_1\ne c\,]</span>. Greedy embedding is optimal: by induction on <span class="math inline">i</span>, in any embedding the <span class="math inline">i</span>-th symbol of <span class="math inline">z</span> sits at or after the position chosen by greedy, so <span class="math inline">z\sqsubseteq A</span> if and only if greedy finishes within <span class="math inline">A</span>. ◻</p>
+</div>
+<p>We also use the elementary count: if <span class="math inline">L\ge1</span>, the number of words of length <span class="math inline">L</span> with first symbol <span class="math inline">a</span>, last symbol <span class="math inline">b</span> and exactly <span class="math inline">r</span> runs is <span class="math inline">\binom{L-1}{r-1}</span> when <span class="math inline">r</span> is odd if and only if <span class="math inline">a=b</span>, and <span class="math inline">0</span> otherwise (choose the <span class="math inline">r-1</span> change positions among the <span class="math inline">L-1</span> gaps).</p>
+<p>Binomial coefficients <span class="math inline">\binom{K}{\mu}</span> with integer <span class="math inline">K</span> (possibly negative) and integer <span class="math inline">\mu</span> are the polynomial ones: <span class="math inline">\binom{K}{\mu}=K(K-1)\cdots(K-\mu+1)/\mu!</span> for <span class="math inline">\mu\ge0</span> and <span class="math inline">0</span> for <span class="math inline">\mu&lt;0</span>. So <span class="math inline">\sum_{\mu}\binom{K}{\mu}Y^\mu=(1+Y)^K</span> as formal power series for every integer <span class="math inline">K</span>. We write <span class="math display">S(K,T)=\sum_{\mu=0}^{T}\binom{K}{\mu},</span> which is <span class="math inline">0</span> for <span class="math inline">T&lt;0</span> and equals <span class="math inline">D(K+T,T)</span> when <span class="math inline">K\ge0</span> and <span class="math inline">T\ge 0</span>. For every integer <span class="math inline">K</span>, <span class="math inline">\sum_{T}S(K,T)Y^T=(1+Y)^K/(1-Y)</span>, and <span id="eq:altsum"><span class="math display">
+\sum_{\mu=0}^{T}(-1)^\mu\binom{K}{\mu}=(-1)^T\binom{K-1}{T}
+\tag{2}</span></span> (compare coefficients in <span class="math inline">(1-Y)^K/(1-Y)=(1-Y)^{K-1}</span>).</p>
+</section>
+<section id="sec:proof" class="level2">
+<h2><span class="secnum">3</span> Proof of Theorem B</h2>
+<section id="the-decomposition" class="level3">
+<h3><span class="secnum">3.1</span> The decomposition</h3>
+<p>Fix <span class="math inline">n</span> and <span class="math inline">t\ge0</span> with <span class="math inline">k:=n-t\ge9</span>, and put <span class="math inline">m=n-4</span>. Write <span class="math display">x_n=A\beta,\qquad y_n=\beta&#39; B,</span> where <span class="math inline">|A|=|B|=m</span> and <span class="math inline">|\beta|=|\beta&#39;|=4</span>. Explicitly, <span class="math inline">A</span> is alternating with first symbol <span class="math inline">0</span>, <span class="math inline">B</span> is alternating with first symbol <span class="math inline">1</span>, <span class="math inline">\beta&#39;=1001</span>, and <span class="math inline">\beta=0110</span> if <span class="math inline">n</span> is odd, <span class="math inline">\beta=1001</span> if <span class="math inline">n</span> is even. Let <span class="math inline">e_A</span> be the last symbol of <span class="math inline">A</span> (<span class="math inline">0</span> if <span class="math inline">n</span> is odd, <span class="math inline">1</span> if <span class="math inline">n</span> is even) and <span class="math inline">f_B=1</span> the first symbol of <span class="math inline">B</span>.</p>
+<p>For <span class="math inline">z\in\{0,1\}^k</span> let <span class="math inline">i(z)</span> be the largest <span class="math inline">i</span> with <span class="math inline">z_1\cdots z_i\sqsubseteq\beta&#39;</span>, and <span class="math inline">j(z)</span> the largest <span class="math inline">j</span> with <span class="math inline">z_{k-j+1}\cdots z_k\sqsubseteq\beta</span>. Then <span class="math inline">i(z),j(z)\le4</span>, and since <span class="math inline">k\ge9</span> we can write uniquely <span class="math display">z=p\,w\,s,\qquad |p|=i(z),\ |s|=j(z),\ L:=|w|=k-i-j\ge1.</span> Let <span class="math inline">a=w_1</span> and <span class="math inline">b=w_L</span>. By maximality, <span class="math inline">(p,a)</span> lies in <span class="math display">\mathcal P=\{(p,a): p\sqsubseteq\beta&#39;,\ pa\not\sqsubseteq\beta&#39;\},</span> and <span class="math inline">(s,b)</span> lies in <span class="math inline">\mathcal S_n=\{(s,b): s\sqsubseteq\beta,\ bs\not\sqsubseteq\beta\}</span>. Conversely, for <span class="math inline">(p,a)\in\mathcal P</span>, <span class="math inline">(s,b)\in\mathcal S_n</span> and any <span class="math inline">w</span> of length <span class="math inline">L=k-|p|-|s|\ge1</span> with <span class="math inline">w_1=a</span>, <span class="math inline">w_L=b</span>, the word <span class="math inline">z=pws</span> has <span class="math inline">i(z)=|p|</span> and <span class="math inline">j(z)=|s|</span>, because a prefix of a subsequence of <span class="math inline">\beta&#39;</span> is again a subsequence of <span class="math inline">\beta&#39;</span>, so <span class="math inline">pa\not\sqsubseteq\beta&#39;</span> rules out every longer prefix of <span class="math inline">z</span> (and likewise for suffixes and <span class="math inline">\beta</span>). So <span class="math inline">z\mapsto(p,a,s,b,w)</span> is a bijection. Each of <span class="math inline">\mathcal P</span> and <span class="math inline">\mathcal S_n</span> has <span class="math inline">12</span> elements: <span class="math display">\begin{aligned}
+\mathcal P&amp;=\{(00,0),(01,0),(01,1),(11,0),(11,1),(001,0),\\&amp;\qquad(001,1),(100,0),(101,0),(101,1),(1001,0),(1001,1)\},\\
+\mathcal S_{\mathrm{odd}}&amp;=\{(00,0),(00,1),(01,0),(01,1),(11,1),(010,0),\\&amp;\qquad(010,1),(011,0),(011,1),(110,1),(0110,0),(0110,1)\},\\
+\mathcal S_{\mathrm{even}}&amp;=\{(00,0),(10,0),(10,1),(11,0),(11,1),(001,0),\\&amp;\qquad(100,0),(100,1),(101,0),(101,1),(1001,0),(1001,1)\}.
+\end{aligned}</span> (For instance <span class="math inline">(\varepsilon,a)\notin\mathcal P</span> for both <span class="math inline">a</span>, since every single symbol is a subsequence of <span class="math inline">\beta&#39;</span>.) The proof of Theorem B is computer-assisted in two finite steps: the tabulation of the <span class="math inline">144</span> patterns into Table <a href="#tab:agg">1</a> and the rational identity of Lemma <a href="#lem:rat">3.2</a>. Both are small enough to check by hand and are reproduced by <code>checks.py</code>, Sections 5–6.</p>
+<div id="lem:dec" class="lemma theorem-like">
+<p><strong>Lemma 3.1</strong>.  <em>With this notation, <span class="math inline">z\in\mathcal{D}_t(x_n)\cap\mathcal{D}_t(y_n)</span> if and only if <span class="math display">\rho(w)\ \ge\ 2L-m+\delta,\qquad \delta=\max(\delta_1,\delta_2),</span> where <span class="math display">\begin{aligned}
+\delta_1&amp;=2|s|-\rho(s)+[\,s\ne\varepsilon,\ b=s_1\,]+[\,a\ne f_B\,],\\
+\delta_2&amp;=2|p|-\rho(p)+[\,p\ne\varepsilon,\ p_{|p|}=a\,]+[\,b\ne e_A\,].
+\end{aligned}</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> By Lemma <a href="#lem:split">2.1</a> applied to <span class="math inline">y_n=\beta&#39;B</span>, <span class="math inline">z\sqsubseteq y_n</span> if and only if <span class="math inline">ws\sqsubseteq B</span>. By Lemma <a href="#lem:alt">2.2</a> this holds if and only if <span class="math inline">2(L+|s|)-\rho(ws)+[\,a\ne f_B\,]\le m</span>, and <span class="math inline">\rho(ws)=\rho(w)+\rho(s)-[\,s\ne\varepsilon,\ b=s_1\,]</span>; this is <span class="math inline">\rho(w)\ge 2L-m+\delta_1</span>. Symmetrically, by the suffix form of Lemma <a href="#lem:split">2.1</a> applied to <span class="math inline">x_n=A\beta</span>, <span class="math inline">z\sqsubseteq x_n</span> if and only if <span class="math inline">pw\sqsubseteq A</span>, that is, the reversal of <span class="math inline">pw</span> is a subsequence of the reversal of <span class="math inline">A</span>, which is alternating with first symbol <span class="math inline">e_A</span>. The reversal of <span class="math inline">pw</span> starts with <span class="math inline">b</span>, and <span class="math inline">\rho(pw)=\rho(p)+\rho(w)-[\,p\ne\varepsilon,\ p_{|p|}=a\,]</span>. Lemma <a href="#lem:alt">2.2</a> gives <span class="math inline">\rho(w)\ge 2L-m+\delta_2</span>. ◻</p>
+</div>
+<p>Note that <span class="math inline">\delta</span> depends only on the pattern <span class="math inline">\pi=(p,a,s,b)</span> and on the parity of <span class="math inline">n</span>, not on <span class="math inline">n</span> or <span class="math inline">t</span> otherwise.</p>
+</section>
+<section id="counting" class="level3">
+<h3><span class="secnum">3.2</span> Counting</h3>
+<p>For a pattern <span class="math inline">\pi</span> with <span class="math inline">|p|=i</span>, <span class="math inline">|s|=j</span>, put <span class="math inline">\alpha_\pi=i+j+1</span>, <span class="math inline">\gamma_\pi=4-i-j+\delta</span> and <span class="math inline">\epsilon=[\,a=b\,]</span>. By Lemma <a href="#lem:dec">3.1</a> and the run count of Section <a href="#sec:pre">2</a>, the number of common subsequences with pattern <span class="math inline">\pi</span> is <span class="math display">\sum_{\substack{r\ge 2L-m+\delta\\ r\equiv \epsilon\ (2)}}\binom{L-1}{r-1}=\sum_{\substack{0\le\mu\le T\\ \mu\equiv L-\epsilon\ (2)}}\binom{K}{\mu},\qquad K=L-1=k-\alpha_\pi,\quad T=m-L-\delta=t-\gamma_\pi,</span> after substituting <span class="math inline">\mu=L-r</span>. (The constraint <span class="math inline">r\ge1</span> is automatic because <span class="math inline">\binom{K}{\mu}=0</span> for <span class="math inline">\mu&gt;K\ge0</span>, and <span class="math inline">m-L=t-4+i+j</span>.) Splitting by parity with <a href="#eq:altsum">(2)</a>, <span class="math display">\sum_{\substack{0\le\mu\le T\\ \mu\equiv e\ (2)}}\binom{K}{\mu}=\tfrac12\Big(S(K,T)+(-1)^{e+T}\binom{K-1}{T}\Big),</span> which is valid for <span class="math inline">K\ge0</span> (when <span class="math inline">K=0</span>, <span class="math inline">\binom{-1}{T}=(-1)^T</span>). Here <span class="math inline">e+T\equiv L-\epsilon+t-\gamma_\pi\equiv n-i-j-\epsilon-\gamma_\pi</span>, so the sign <span class="math inline">\sigma_\pi=(-1)^{n-i-j-\epsilon-\gamma_\pi}</span> depends only on <span class="math inline">\pi</span> and the parity of <span class="math inline">n</span>. Summing over the <span class="math inline">144</span> patterns, <span id="eq:F"><span class="math display">
+F(n,t):=|\mathcal{D}_t(x_n)\cap\mathcal{D}_t(y_n)|=\frac12\sum_{\pi}\Big(S(k-\alpha_\pi,\,t-\gamma_\pi)+\sigma_\pi\binom{k-\alpha_\pi-1}{t-\gamma_\pi}\Big)\qquad(k=n-t\ge9).
+\tag{3}</span></span></p>
+<p>A direct computation (<code>checks.py</code>, Section 5) shows that the multiset of pairs <span class="math inline">(\alpha_\pi,\gamma_\pi)</span> and the signed multiset of triples <span class="math inline">(\alpha_\pi+1,\gamma_\pi,\sigma_\pi)</span> are the same for odd and even <span class="math inline">n</span>; they are given in Table <a href="#tab:agg">1</a>. Write <span class="math inline">\lambda_{\alpha,\gamma}</span> and <span class="math inline">\kappa_{\alpha,\gamma}</span> for the entries, so that <span class="math display">F(n,t)=\frac12\sum_{\alpha,\gamma}\lambda_{\alpha,\gamma}\,S(k-\alpha,t-\gamma)+\frac12\sum_{\alpha,\gamma}\kappa_{\alpha,\gamma}\binom{k-\alpha}{t-\gamma}.</span></p>
+<div id="tab:agg">
+<table>
+<caption><strong>Table 1.</strong> The aggregated pattern data in <a href="#eq:F">(3)</a>. It is identical for odd and even <span class="math inline">n</span>.</caption>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\lambda_{\alpha,\gamma}</span> (number of patterns with <span class="math inline">(\alpha_\pi,\gamma_\pi)=(\alpha,\gamma)</span>):</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\lambda_{5,3}=2,\ \lambda_{5,4}=12,\ \lambda_{5,5}=11,\ \lambda_{6,3}=12,\ \lambda_{6,4}=26,\ \lambda_{6,5}=12,\ \lambda_{7,2}=2,\ \lambda_{7,3}=16,</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\lambda_{7,4}=21,\ \lambda_{7,5}=6,\ \lambda_{8,2}=2,\ \lambda_{8,3}=12,\ \lambda_{8,4}=6,\ \lambda_{9,2}=2,\ \lambda_{9,3}=2</span> (total <span class="math inline">144</span>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\kappa_{\alpha,\gamma}</span> (sum of <span class="math inline">\sigma_\pi</span> over patterns with <span class="math inline">(\alpha_\pi+1,\gamma_\pi)=(\alpha,\gamma)</span>; zero entries omitted):</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\kappa_{6,3}=2,\ \kappa_{6,5}=-1,\ \kappa_{7,3}=-4,\ \kappa_{7,4}=-2,\ \kappa_{8,2}=-2,\ \kappa_{8,3}=-4,\ \kappa_{8,4}=-9,</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\kappa_{8,5}=-6,\ \kappa_{9,2}=-2,\ \kappa_{9,3}=-8,\ \kappa_{9,4}=-6,\ \kappa_{10,2}=-2,\ \kappa_{10,3}=-2</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="generating-functions" class="level3">
+<h3><span class="secnum">3.3</span> Generating functions</h3>
+<p>Fix <span class="math inline">k\ge9</span> and sum over <span class="math inline">t\in\mathbb Z</span> (all terms vanish for <span class="math inline">t&lt;\min\gamma_\pi</span>, and <a href="#eq:F">(3)</a> holds for every <span class="math inline">t\ge0</span>). Then <span class="math display">\sum_t F(k+t,t)\,Y^t=(1+Y)^k\big(R_S(Y)+R_C(Y)\big),</span> with <span class="math display">R_S=\frac{1}{2(1-Y)}\sum_{\alpha,\gamma}\lambda_{\alpha,\gamma}\frac{Y^\gamma}{(1+Y)^\alpha},\qquad R_C=\frac12\sum_{\alpha,\gamma}\kappa_{\alpha,\gamma}\frac{Y^\gamma}{(1+Y)^\alpha}.</span> On the other side, for <span class="math inline">k\ge8</span> every term of <a href="#eq:M">(1)</a> has <span class="math inline">n-a\ge t-b</span>, so <span class="math inline">D(n-a,t-b)=S(k-a+b,t-b)</span> and <span class="math display">\sum_t M(k+t,t)\,Y^t=(1+Y)^kR_M(Y),</span> <span class="math display">R_M=\frac{1}{1-Y}\Big(\frac{6Y^3}{(1+Y)^3}+\frac{4Y^3}{(1+Y)^5}+\frac{6Y^3}{(1+Y)^6}+\frac{4Y^3}{(1+Y)^8}+\frac{2Y^5}{(1+Y)^8}+\frac{Y^6}{(1+Y)^7}\Big).</span> Finally <span class="math inline">\sum_t\Delta(k+t,t)Y^t=(1+Y)^kR_\Delta</span> with <span class="math inline">R_\Delta=(2Y^5+3Y^6+2Y^7)/(1+Y)^9</span>.</p>
+<div id="lem:rat" class="lemma theorem-like">
+<p><strong>Lemma 3.2</strong>.  <em>With <span class="math inline">q(Y)=Y^5+6Y^4+9Y^3+13Y^2+10Y+6</span>, <span class="math display">R_S-R_M=\frac{Y^2q(Y)}{2(1+Y)^8}=R_\Delta-R_C.</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Both are identities between explicit rational functions. After multiplying by <span class="math inline">2(1-Y)(1+Y)^{10}</span> they become polynomial identities, which can be checked by hand; <code>checks.py</code>, Section 6 verifies them in exact arithmetic. ◻</p>
+</div>
+<div id="thm:main" class="theorem theorem-like">
+<p><strong>Theorem 3.3</strong>.  <em>For all <span class="math inline">t\ge0</span> and <span class="math inline">n\ge t+9</span>, <span class="math inline">|\mathcal{D}_t(x_n)\cap\mathcal{D}_t(y_n)|=M(n,t)+\Delta(n,t)</span>. Moreover <span class="math inline">d_L(x_n,y_n)=3</span> for all <span class="math inline">n\ge11</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> By Lemma <a href="#lem:rat">3.2</a>, <span class="math inline">R_S+R_C=R_M+R_\Delta</span>. Multiplying by <span class="math inline">(1+Y)^k</span> and comparing coefficients of <span class="math inline">Y^t</span> gives <span class="math inline">F(k+t,t)=M(k+t,t)+\Delta(k+t,t)</span> for every <span class="math inline">k\ge9</span> and <span class="math inline">t\ge0</span>.</p>
+<p>For the distance: with <span class="math inline">t=2</span> and <span class="math inline">n\ge11</span> we get <span class="math inline">F(n,2)=M(n,2)+\Delta(n,2)=0</span>, since every term of <span class="math inline">M(n,2)</span> and <span class="math inline">\Delta(n,2)</span> has a negative lower index. So <span class="math inline">\mathcal{D}_2(x_n)\cap\mathcal{D}_2(y_n)=\emptyset</span> and <span class="math inline">d_L(x_n,y_n)\ge3</span>. With <span class="math inline">t=3</span> and <span class="math inline">n\ge12</span>, <span class="math inline">F(n,3)=M(n,3)=20&gt;0</span>, so <span class="math inline">d_L(x_n,y_n)=3</span>. For <span class="math inline">n=11</span>, <span class="math inline">d_L=3</span> is checked directly (<code>checks.py</code>, Section 3). ◻</p>
+</div>
+<div id="cor:main" class="corollary theorem-like">
+<p><strong>Corollary 3.4</strong>.  <em>For every <span class="math inline">t\ge5</span> and every <span class="math inline">n\ge\max\{2t+2,\,t+9\}</span>, <span class="math display">N(n,3,t)\ \ge\ M(n,t)+\Delta(n,t)\ &gt;\ M(n,t).</span> Consequently Conjecture <a href="#conj:WFLF">1.1</a> fails for every <span class="math inline">t\ge5</span>. Moreover <span class="math inline">\Delta(n,5)=2</span> for <span class="math inline">n\ge14</span>, <span class="math inline">\Delta(n,6)=2n-27</span> for <span class="math inline">n\ge15</span>, and for fixed <span class="math inline">t\ge5</span>, <span class="math inline">\Delta(n,t)=\frac{2}{(t-5)!}n^{t-5}+O(n^{t-6})</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The pair <span class="math inline">(x_n,y_n)</span> is admissible by Theorem <a href="#thm:main">3.3</a>, which gives the first inequality. For <span class="math inline">k=n-t\ge9</span> all binomials in <span class="math inline">\Delta</span> have nonnegative upper index <span class="math inline">k-9</span>, so <span class="math inline">\Delta(n,5)=2</span> and <span class="math inline">\Delta(n,6)=2(k-9)+3\ge3</span>, and <span class="math inline">\Delta(n,t)\ge2\binom{k-9}{t-7}\ge 2</span> when <span class="math inline">t\ge7</span> and <span class="math inline">k-9\ge t-7</span>, i.e. <span class="math inline">n\ge 2t+2</span>. The formulas for <span class="math inline">t=5,6</span> and the asymptotics are immediate. ◻</p>
+</div>
+<div class="remark theorem-like">
+<p><strong>Remark 3.5</strong>.  For <span class="math inline">t\ge7</span> and <span class="math inline">t+9\le n\le2t+1</span>, <span class="math inline">\Delta(n,t)=0</span>: the family only ties <span class="math inline">M</span>. Theorem <a href="#thm:main">3.3</a> does not apply for <span class="math inline">n-t\le 8</span>; there the family gives <span class="math inline">M+1</span> at <span class="math inline">(13,5)</span>, <span class="math inline">M+2</span> at <span class="math inline">(14,6)</span> and <span class="math inline">M</span> at <span class="math inline">(15,7)</span>, and at <span class="math inline">n=t+8</span> for <span class="math inline">t=8,9,10</span> it ties <span class="math inline">M</span> (Section <a href="#sec:exh">4</a>); we have checked numerically that it ties <span class="math inline">M</span> at <span class="math inline">n=t+8</span> for <span class="math inline">8\le t\le 30</span>, but we do not prove this.</p>
+</div>
+<div class="remark theorem-like">
+<p><strong>Remark 3.6</strong> (where the extra words come from).  The pair of <span class="cite">[<a href="#ref-WFLF">7</a>]</span> spreads its three doubled symbols over both ends of the words, whereas <span class="math inline">x_n</span> and <span class="math inline">y_n</span> put both doublings at one end, mirrored. In the decomposition above the doublings live entirely inside the prefix and suffix patterns, and the alternating middle is shared. We do not have a conceptual explanation of why the <span class="math inline">144</span> pattern classes sum to exactly <span class="math inline">M+\Delta</span>; Lemma <a href="#lem:rat">3.2</a> is a direct verification.</p>
+</div>
+</section>
+</section>
+<section id="sec:exh" class="level2">
+<h2><span class="secnum">4</span> Exhaustive search</h2>
+<p>We computed <span class="math inline">N(n,3,t)</span> for <span class="math inline">13\le n\le18</span> and <span class="math inline">4\le t\le n-8</span> (for <span class="math inline">n\in\{17,18\}</span> we skipped <span class="math inline">t=4</span>, which is settled by <span class="cite">[<a href="#ref-WFLF">7</a>]</span>). For each <span class="math inline">x\in\{0,1\}^n</span> the program <code>exh.c</code> stores <span class="math inline">\mathcal{D}_t(x)</span> as a bitset over <span class="math inline">\{0,1\}^{n-t}</span>, orders the words by <span class="math inline">|\mathcal{D}_t(x)|</span>, and scans pairs in that order, stopping as soon as <span class="math inline">|\mathcal{D}_t(x)|</span> is at most the best value found (an exact pruning, since <span class="math inline">|\mathcal{D}_t(x)\cap\mathcal{D}_t(y)|\le\min(|\mathcal{D}_t(x)|,|\mathcal{D}_t(y)|)</span>). A candidate pair is accepted only if its longest common subsequence has length at most <span class="math inline">n-3</span>. The program then counts all optimal pairs. It reproduces <span class="math inline">N(n,3,4)=20n-166</span> for <span class="math inline">13\le n\le16</span>. Table <a href="#tab:exh">2</a> lists the results. The family value <span class="math inline">F(n,t)</span> is computed independently by a common-subsequence dynamic program and by brute-force set intersection (<code>checks.py</code>, Section 2).</p>
+<div id="tab:exh">
+<table>
+<caption><strong>Table 2.</strong> Exhaustive values of <span class="math inline">N(n,3,t)</span>, the conjectured value <span class="math inline">M(n,t)</span>, and the family value <span class="math inline">F(n,t)=|\mathcal{D}_t(x_n)\cap\mathcal{D}_t(y_n)|</span>.</caption>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">n</span></th>
+<th style="text-align: right;"><span class="math inline">t</span></th>
+<th style="text-align: right;"><span class="math inline">N(n,3,t)</span></th>
+<th style="text-align: right;"><span class="math inline">M(n,t)</span></th>
+<th style="text-align: right;"><span class="math inline">F(n,t)</span></th>
+<th style="text-align: right;"><span class="math inline">N-M</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">155</td>
+<td style="text-align: right;">154</td>
+<td style="text-align: right;">155</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">230</td>
+<td style="text-align: right;">228</td>
+<td style="text-align: right;">230</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">221</td>
+<td style="text-align: right;">219</td>
+<td style="text-align: right;">221</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">324</td>
+<td style="text-align: right;">322</td>
+<td style="text-align: right;">324</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">376</td>
+<td style="text-align: right;">373</td>
+<td style="text-align: right;">376</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">438</td>
+<td style="text-align: right;">436</td>
+<td style="text-align: right;">438</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">606</td>
+<td style="text-align: right;">601</td>
+<td style="text-align: right;">606</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">471</td>
+<td style="text-align: right;">469</td>
+<td style="text-align: right;">471</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">572</td>
+<td style="text-align: right;">570</td>
+<td style="text-align: right;">572</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">930</td>
+<td style="text-align: right;">923</td>
+<td style="text-align: right;">930</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">847</td>
+<td style="text-align: right;">842</td>
+<td style="text-align: right;">847</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">506</td>
+<td style="text-align: right;">506</td>
+<td style="text-align: right;">506</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">726</td>
+<td style="text-align: right;">724</td>
+<td style="text-align: right;">726</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1368</td>
+<td style="text-align: right;">1359</td>
+<td style="text-align: right;">1368</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">1453</td>
+<td style="text-align: right;">1443</td>
+<td style="text-align: right;">1453</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">977</td>
+<td style="text-align: right;">975</td>
+<td style="text-align: right;">977</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In every case <span class="math inline">N(n,3,t)=F(n,t)</span>. Whenever <span class="math inline">N&gt;M</span>, the optimum is attained by exactly two unordered pairs, <span class="math inline">\{x_n,y_n\}</span> and <span class="math inline">\{\bar x_n,\bar y_n\}</span> (complements); this is also the orbit of <span class="math inline">\{x_n,y_n\}</span> under reversal and complementation. When <span class="math inline">N=M</span> there are more optimal pairs. The entries with <span class="math inline">t\ge n-t</span> are those where <span class="math inline">N=M=2^{n-t}</span>, the trivial upper bound.</p>
+<p>These computations prove Theorem A, and they support Conjecture <a href="#conj:new">1.2</a> for <span class="math inline">n\le18</span>.</p>
+</section>
+<section id="concluding-remarks" class="level2">
+<h2><span class="secnum">5</span> Concluding remarks</h2>
+<p>The formula <span class="math inline">M(n,t)</span> comes from a natural extremal pair, and it is exact for <span class="math inline">t=4</span>. Our family shows that for <span class="math inline">t\ge5</span> a different arrangement of the same three “defects” wins, by an amount of order <span class="math inline">n^{t-5}</span>. Two questions remain. The first is to prove Conjecture <a href="#conj:new">1.2</a>, that is, a matching upper bound; for <span class="math inline">t=4</span> the upper-bound argument of <span class="cite">[<a href="#ref-WFLF">7</a>]</span> is long, and an approach that handles all <span class="math inline">t</span> at once would be needed. The second is the regime <span class="math inline">n-t\le8</span> that Theorem B does not cover, where our data stops at <span class="math inline">n=18</span>.</p>
+<p><span id="use-of-ai-tools." class="run-in"><strong>Use of AI tools.</strong></span> This paper was produced by an AI agent.</p>
+</section>
+<section id="references" class="level2 unnumbered">
+<h2 class="unnumbered">References</h2>
+<div class="references">
+<ol>
+<li><p><span id="ref-Cal67"></span> L. Calabi, On the computation of Levenshtein’s distances, Technical Memorandum TM-9-0030, Parke Mathematical Laboratories, Carlisle, MA, 1967.</p></li>
+<li><p><span id="ref-GY18"></span> R. Gabrys and E. Yaakobi, Sequence reconstruction over the deletion channel, <em>IEEE Trans. Inform. Theory</em> 64(4) (2018), 2924–2931.</p></li>
+<li><p><span id="ref-Hir99"></span> D. S. Hirschberg, Bounds on the number of string subsequences, in <em>Combinatorial Pattern Matching (CPM 1999)</em>, Lecture Notes in Comput. Sci. 1645, Springer, 1999, 115–122.</p></li>
+<li><p><span id="ref-Lev01a"></span> V. I. Levenshtein, Efficient reconstruction of sequences, <em>IEEE Trans. Inform. Theory</em> 47(1) (2001), 2–22.</p></li>
+<li><p><span id="ref-Lev01b"></span> V. I. Levenshtein, Efficient reconstruction of sequences from their subsequences or supersequences, <em>J. Combin. Theory Ser. A</em> 93 (2001), 310–332.</p></li>
+<li><p><span id="ref-PGK"></span> V. L. P. Pham, K. Goyal and H. M. Kiah, Sequence reconstruction problem for deletion channels: a complete asymptotic solution, arXiv:2111.04255.</p></li>
+<li><p><span id="ref-WFLF"></span> X. Wang, W. Fang, H. Li and F.-W. Fu, Some new results on sequence reconstruction problem for deletion channels, arXiv:2601.06503 v2, 15 April 2026 (v1: 10 January 2026).</p></li>
+</ol>
+</div>
+</section>

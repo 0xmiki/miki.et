@@ -1,8 +1,6 @@
 <script lang="ts">
-	import GithubLogoIcon from 'phosphor-svelte/lib/GithubLogoIcon';
-	import XLogoIcon from 'phosphor-svelte/lib/XLogoIcon';
-	import ArticleIcon from 'phosphor-svelte/lib/ArticleIcon';
 	import ArrowUpRightIcon from 'phosphor-svelte/lib/ArrowUpRightIcon';
+	import SiteHeader from '$lib/components/site-header.svelte';
 
 	type Project = {
 		name: string;
@@ -18,7 +16,7 @@
 		{
 			name: 'Mast',
 			logo: '/projects/mast-icon.svg',
-			status: 'v0.1.0 · Linux',
+			status: 'v0.1.1 · Linux',
 			description:
 				'A browser for deep work. Pick how long you want to focus and every distraction closes until the time is up, with nothing inside the browser to bring it back early. Allow YouTube for music only, block Shorts, or make your own block lists. Built on ungoogled-chromium, so there’s no Google by default and Chrome extensions still work.',
 			links: [
@@ -29,7 +27,7 @@
 				src: '/projects/mast.jpg',
 				width: 1920,
 				height: 1080,
-				alt: 'Mast’s new tab page: a landscape painting of mountains and a lake, shortcuts down the left, and “Blocked until 01:45 PM” with the time left at the bottom.'
+				alt: 'Mast’s new tab page: a dark cinematic wallpaper of a hooded figure in an iron mask, shortcuts down the left, and focus lengths from 1 h to ∞ above a Block button.'
 			}
 		},
 		{
@@ -141,18 +139,7 @@
 	/>
 </svelte:head>
 
-<header class="site-header">
-	<h1>miki ⋆｡°✩</h1>
-	<nav aria-label="Personal links">
-		<a href="https://github.com/0xmiki"><GithubLogoIcon size={20} aria-hidden="true" />GitHub</a>
-		<a href="https://x.com/miki_code" aria-label="@miki_code on X"
-			><XLogoIcon size={20} aria-hidden="true" />@miki_code</a
-		>
-		<span class="disabled-link" role="link" aria-disabled="true"
-			><ArticleIcon size={20} aria-hidden="true" />Blog</span
-		>
-	</nav>
-</header>
+<SiteHeader />
 
 <main id="work">
 	{#each projects as project, index (project.name)}

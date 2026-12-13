@@ -1,0 +1,27 @@
+<svg class="paper-figure" viewBox="0 0 360 290" role="img" aria-label="A path from x through its neighbour z to the midpoint m, where it splits into dashed paths of length j to y and y′; the path from x to m has length k − j, and the other n − 2 edges at m are drawn in grey." xmlns="http://www.w3.org/2000/svg">
+	<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+		<line x1="40" y1="250" x2="85" y2="205" />
+		<line x1="85" y1="205" x2="170" y2="120" stroke-dasharray="5 4" />
+		<line x1="170" y1="120" x2="300" y2="40" stroke-dasharray="5 4" />
+		<line x1="170" y1="120" x2="300" y2="200" stroke-dasharray="5 4" />
+		<line x1="170" y1="120" x2="140" y2="70" stroke-width="1" opacity="0.55" />
+	</g>
+	<g fill="currentColor">
+		<circle cx="40" cy="250" r="3.5" />
+		<circle cx="85" cy="205" r="3.5" />
+		<circle cx="170" cy="120" r="3.5" />
+		<circle cx="300" cy="40" r="3.5" />
+		<circle cx="300" cy="200" r="3.5" />
+	</g>
+	<g fill="currentColor" font-family="'Newsreader Variable', Georgia, serif" font-size="17" font-style="italic">
+		<text x="40" y="274" text-anchor="middle">x</text>
+		<text x="74" y="210" text-anchor="end">z</text>
+		<text x="160" y="113" text-anchor="end">m</text>
+		<text x="310" y="45">y</text>
+		<text x="310" y="205">y′</text>
+		<text x="235" y="70" text-anchor="middle">j</text>
+		<text x="235" y="182" text-anchor="middle">j</text>
+		<text x="98" y="155" text-anchor="middle">k − j</text>
+	</g>
+	<text x="120" y="56" text-anchor="middle" fill="currentColor" opacity="0.6" font-family="'Newsreader Variable', Georgia, serif" font-size="14">other <tspan font-style="italic">n</tspan> − 2 edges</text>
+</svg>

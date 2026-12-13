@@ -7,3 +7,6 @@ bun.lockb
 
 # Miscellaneous
 static/
+
+# Generated from LaTeX by scripts/papers/convert.ts
+src/lib/server/papers/content/
